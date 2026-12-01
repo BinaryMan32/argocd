@@ -241,6 +241,8 @@ seaweedfs:
         ports:
           - protocol: TCP
             port: metrics
+          - protocol: TCP
+            port: lance-metrics
     components:
       # Allow traefik to access `admin` (see `admin.httpRoute` below)
       admin:
