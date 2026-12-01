@@ -15,6 +15,10 @@ LIBATION_CLI=${LIBATION_CLI:-/libation/LibationCli}
 # liberate.sh sets InProgress to /tmp, downloads keep WritePosition and ContentLength in <asin>.json
 DOWNLOADS_DIR=${DOWNLOADS_DIR:-/tmp/DownloadsInProgress}
 PROGRESS_SECONDS=${PROGRESS_SECONDS:-60}
+# liberate.sh copied Settings.json here, so changes don't reach the UI's settings
+SETTINGS_FILE=${SETTINGS_FILE:-${LIBATION_CONFIG_INTERNAL:-/config-internal}/Settings.json}
+# liberate exits 0 even when books fail, and only reports them on stderr
+STDERR_FILE=${STDERR_FILE:-/tmp/liberate-stderr.log}
 
 log() {
   printf "%s %s: %s\n" "$(date '+%F %T')" "$1" "$2"
@@ -37,10 +41,11 @@ log_progress() {
 }
 
 # run a command, restarting it after STALL_SECONDS without progress, up to MAX_ATTEMPTS times
+# fails if the command exits non-zero or its last attempt wrote to stderr
 run_watched() {
   local attempt pid progress current idle elapsed status
   for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
-    "$@" &
+    "$@" 2>"$STDERR_FILE" &
     pid=$!
     progress=0
     idle=0
@@ -60,7 +65,7 @@ run_watched() {
         idle=$((idle + CHECK_SECONDS))
       fi
       if (( idle >= STALL_SECONDS )); then
-        log "WARNING" "'$*' made no progress for ${idle}s, restarting (attempt ${attempt}/${MAX_ATTEMPTS})"
+        log "WARNING" "libation made no progress for ${idle}s, restarting (attempt ${attempt}/${MAX_ATTEMPTS})"
         kill -TERM "$pid"
         for _ in $(seq 1 30); do
           kill -0 "$pid" 2>/dev/null || break
@@ -72,13 +77,35 @@ run_watched() {
     done
     wait "$pid"
     status=$?
+    # printed afterwards, the libation log on stdout has the failures in order, with the failed step and exception
+    cat "$STDERR_FILE" >&2
     if (( idle < STALL_SECONDS )); then
-      return "$status"
+      if (( status != 0 )); then
+        log "ERROR" "libation exited with status ${status}"
+        return "$status"
+      fi
+      if [[ -s "$STDERR_FILE" ]]; then
+        log "ERROR" "libation reported errors"
+        return 1
+      fi
+      return 0
     fi
   done
-  log "ERROR" "'$*' stalled ${MAX_ATTEMPTS} times, giving up"
+  log "ERROR" "libation stalled ${MAX_ATTEMPTS} times, giving up"
   return 1
 }
+
+# log to the job's output instead of Log.log on the config volume, the CLI's own errors are one line
+# like "Decrypt failed", the cause and exception are only in the log
+# stdout, not stderr, so stderr is still only failures reported by liberate
+# no theme, the default writes color codes
+jq '.Serilog.WriteTo = [{
+  Name: "Console",
+  Args: {
+    outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss} [{Level:u3}] {Message:lj}{NewLine}{Exception}",
+    theme: "Serilog.Sinks.SystemConsole.Themes.ConsoleTheme::None, Serilog.Sinks.Console"
+  }
+}]' "$SETTINGS_FILE" > "${SETTINGS_FILE}.tmp" && mv "${SETTINGS_FILE}.tmp" "$SETTINGS_FILE" || exit 1
 
 log "info" "scanning accounts"
 # not watched: scan waits on api requests, which time out, and writes little to files while it waits
