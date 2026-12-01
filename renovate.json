@@ -40,6 +40,13 @@
       "separateMultipleMinor": true
     },
     {
+      "description": "the seaweedfs helm repository index has no home or sources fields",
+      "matchDatasources": ["helm"],
+      "matchPackageNames": ["seaweedfs"],
+      "sourceUrl": "https://github.com/seaweedfs/seaweedfs",
+      "sourceDirectory": "k8s/charts/seaweedfs"
+    },
+    {
       "description": "linuxserver docker tags similar to 5.2.4_v2.0.15-ls480 (formerly 5.1.4-r3-ls453)",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["linuxserver/qbittorrent"],
