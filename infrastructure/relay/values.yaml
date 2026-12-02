@@ -40,7 +40,7 @@ forwards:
 # v1.0.<date> is the wireguard-tools release. The tag is rebuilt weekly, so the digest pins the image.
 image:
   repository: docker.io/procustodibus/wireguard
-  tag: v1.0.20260223@sha256:f95b365bc233f67c4f3c9c286678f93ee42bd8b42a4bcaebd202f8d480ea0394
+  tag: v1.0.20260223@sha256:b81259aa3a6e308c11f9285b6b4dadded0c7ab5082e489861f5b08625c37e3c7
 
 resources:
   requests:
