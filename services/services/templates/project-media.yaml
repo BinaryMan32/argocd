@@ -32,3 +32,5 @@ spec:
     - p, proj:media:ops, applications, action/apps/Deployment/scale, media/libation, allow
     # allow user to trigger the libation cronjob
     - p, proj:media:ops, applications, action/batch/CronJob/create-job, media/libation, allow
+    # delete failed libation jobs to clear prometheus alerts
+    - p, proj:media:ops, applications, delete/batch/Job/media/*, media/libation, allow
