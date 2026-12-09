@@ -130,14 +130,14 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "kustomize referencing files in repository",
+      "description": "kustomize referencing files in repository (releases, not tags: argo-cd tags before its images are pushed)",
       "managerFilePatterns": [
         "/kustomization.yaml/"
       ],
       "matchStrings": [
         "https://raw\\.githubusercontent\\.com/(?<depName>[^/]*/[^/]*)/(?<currentValue>.*?)/"
       ],
-      "datasourceTemplate": "github-tags"
+      "datasourceTemplate": "github-releases"
     },
     {
       "customType": "regex",
