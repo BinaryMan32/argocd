@@ -17,9 +17,26 @@ deps_match_lock() {
     [ "${expected}" = "${actual}" ]
 }
 
+# Succeeds if every http(s) dependency repository in Chart.yaml is in ${REPOSITORY_CONFIG}.
+# Checked even when charts/ is up to date, since CI always runs "helm dependency build",
+# which fails for repositories missing from ${REPOSITORY_CONFIG}.
+repos_configured() {
+    local chart_dir="$1" url ok=0
+    for url in $(sed -n 's/^[[:space:]-]*repository:[[:space:]]*//p' "${chart_dir}/Chart.yaml" | tr -d "\"'"); do
+        case "${url}" in http://*|https://*) ;; *) continue ;; esac
+        if ! sed -n 's/^[[:space:]]*url:[[:space:]]*//p' "${REPOSITORY_CONFIG}" | sed 's|/$||' | grep -qxF "${url%/}"; then
+            echo "repository ${url} is missing from $(basename "${REPOSITORY_CONFIG}"), add it with:"
+            echo "  helm repo add <name> ${url} --repository-config $(basename "${REPOSITORY_CONFIG}")"
+            ok=1
+        fi
+    done
+    return ${ok}
+}
+
 for chart in $(find . -name Chart.yaml); do
     echo "${chart}"
     chart_dir="$(dirname $chart)"
+    repos_configured "${chart_dir}"
     if ! deps_match_lock "${chart_dir}"; then
         echo "building helm dependencies"
         helm dependency build "${chart_dir}" --repository-config "${REPOSITORY_CONFIG}"
