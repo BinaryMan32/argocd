@@ -12,6 +12,12 @@ spec:
     targetRevision: {{ .Values.source.targetRevision }}
     path: {{ .Values.project.path }}/authelia
     helm:
+      # Helm 4.3.3 (ArgoCD 3.6.6) no longer resolves remote $refs in
+      # values.schema.json (GHSA-93vf-7wpc-3qjq), and the authelia chart's
+      # schema references https://charts.authelia.com/definitions.json.
+      # Remove once the chart inlines its definitions or Helm adds an opt-in.
+      # https://github.com/helm/helm/issues/33046
+      skipSchemaValidation: true
       valueFiles:
         - values.yaml
       valuesObject:
