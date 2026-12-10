@@ -28,16 +28,25 @@ Most cluster chart releases don't change the rules, so the command often has no 
 as is.
 
 To check for upstream changes since the last update without waiting for Renovate, run these commands with `VERSION`
-replaced by the tag in the URL below each file's `# renovate:` comment, such as `cluster-v0.9.0` or `v1.30.1`:
+replaced by the tag in the URL below each file's `# renovate:` comment, such as `cluster-v0.9.0` or `v1.30.1`.
+
+For `cluster-chart-rules.yaml`:
 
 ```sh
-# cluster-chart-rules.yaml
 gh api repos/cloudnative-pg/charts/compare/VERSION...main \
   --jq '.files[] | select(.filename | startswith("charts/cluster/prometheus_rules/")) | "--- \(.filename) (\(.status))\n\(.patch)"'
-
-# default-rules.yaml
-gh api repos/cloudnative-pg/cloudnative-pg/compare/VERSION...main \
-  --jq '.files[] | select(.filename == "docs/src/samples/monitoring/prometheusrule.yaml") | "--- \(.filename) (\(.status))\n\(.patch)"'
 ```
+
+For `default-rules.yaml`:
+
+```sh
+diff \
+  <(gh api -H 'Accept: application/vnd.github.raw' 'repos/cloudnative-pg/cloudnative-pg/contents/docs/src/samples/monitoring/prometheusrule.yaml?ref=VERSION') \
+  <(gh api -H 'Accept: application/vnd.github.raw' 'repos/cloudnative-pg/cloudnative-pg/contents/docs/src/samples/monitoring/prometheusrule.yaml?ref=main')
+```
+
+The default rules are diffed by file contents rather than with `compare`, because cloudnative-pg tags each release on
+its own release branch.
+`compare/A...B` diffs from the merge base, so it shows changes on main that were already backported into `A`.
 
 Runbooks for new alerts are in `charts/cluster/docs/runbooks/`, which these commands don't show.

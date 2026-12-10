@@ -118,7 +118,7 @@
       "matchPackageNames": ["cloudnative-pg/cloudnative-pg"],
       "prBodyNotes": [
         "Upstream rule history: https://github.com/{{depName}}/commits/{{newValue}}/docs/src/samples/monitoring/prometheusrule.yaml",
-        "Upstream rule changes between these versions (no output means no changes):\n\n```sh\ngh api repos/{{depName}}/compare/{{currentValue}}...{{newValue}} \\\n  --jq '.files[] | select(.filename == \"docs/src/samples/monitoring/prometheusrule.yaml\") | \"--- \\(.filename) (\\(.status))\\n\\(.patch)\"'\n```"
+        "Upstream rule changes between these versions (no output means no changes):\n\n```sh\ndiff \\\n  <(gh api -H 'Accept: application/vnd.github.raw' 'repos/{{depName}}/contents/docs/src/samples/monitoring/prometheusrule.yaml?ref={{currentValue}}') \\\n  <(gh api -H 'Accept: application/vnd.github.raw' 'repos/{{depName}}/contents/docs/src/samples/monitoring/prometheusrule.yaml?ref={{newValue}}')\n```"
       ]
     }
  ],
