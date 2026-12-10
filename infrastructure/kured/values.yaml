@@ -14,6 +14,18 @@ kured:
     # prometheusUrl: http://kube-prometheus-stack-prometheus.kube-prometheus-stack.svc.cluster.local
   metrics:
     create: true
+  # Discord notifications when a node is drained, rebooted and uncordoned.
+  # kured reads each flag from a KURED_<FLAG> environment variable, so this sets --notify-url.
+  # The URL contains the webhook token, so it comes from a sealed secret created by
+  # create-sealed-secret-notify-url.sh. Optional, so kured still runs without notifications
+  # if the secret doesn't exist.
+  extraEnvVars:
+    - name: KURED_NOTIFY_URL
+      valueFrom:
+        secretKeyRef:
+          name: kured-notify-url
+          key: url
+          optional: true
   tolerations:
     - key: reserved-arch
       operator: Equal
