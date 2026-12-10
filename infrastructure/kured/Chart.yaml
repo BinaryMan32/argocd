@@ -1,0 +1,8 @@
+apiVersion: v2
+name: kured
+description: kured and configuration resources
+version: 1.0.0
+dependencies:
+- name: kured
+  repository: https://kubereboot.github.io/charts
+  version: 6.1.0

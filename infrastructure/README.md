@@ -36,7 +36,7 @@ Deploy the following which enable access to intranet services.
 
 Tools for accessing and maintaining cluster nodes.
 
-- [kured](./infrastructure/templates/kured.yaml)
+- [kured](./kured/)
 
 Additional infrastructure used only by non-infrastructure projects.
 

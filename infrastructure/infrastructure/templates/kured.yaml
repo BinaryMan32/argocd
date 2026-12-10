@@ -8,31 +8,12 @@ metadata:
 spec:
   project: {{ .Values.project.name }}
   source:
-    repoURL: https://kubereboot.github.io/charts
-    chart: kured
-    targetRevision: 6.1.0
+    repoURL: {{ .Values.source.repoURL }}
+    targetRevision: {{ .Values.source.targetRevision }}
+    path: {{ .Values.project.path }}/kured
     helm:
-      valuesObject:
-        # https://github.com/kubereboot/charts/blob/main/charts/kured/values.yaml
-        configuration:
-          drainTimeout: 1h
-          startTime: 22:00
-          endTime: 23:59:59
-          timeZone: "America/Chicago"
-          # prometheusUrl would allow kured to verify that no alerts are happening before reboot
-          # However, DaemonSet/Pod dnsPolicy act as if set to "Default" even though k8s shows "ClusterFirst"
-          # and the address can't be resolved outside the cluster.
-          # This is because "hostNetwork: true" which effectively overrides the dns policy since it doesn't
-          # make sense to use cluster DNS with the host network because the DNS server would be unreachable.
-          # Unclear whether it's reasonable to set "hostNetwork: false" for kured.
-          # prometheusUrl: http://kube-prometheus-stack-prometheus.kube-prometheus-stack.svc.cluster.local
-        metrics:
-          create: true
-        tolerations:
-          - key: reserved-arch
-            operator: Equal
-            value: amd64
-            effect: NoSchedule
+      valueFiles:
+        - values.yaml
   destination:
     namespace: kured
     server: {{ .Values.destination.server }}
