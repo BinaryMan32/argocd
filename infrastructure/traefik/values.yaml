@@ -155,10 +155,18 @@ traefik:
       # Use collision-safe names for generated routers, middlewares, and services
       # https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-crd/#safenaming
       safeNaming: true
+      # Reject cross-provider references such as `api@internal` from `IngressRoute` and `TraefikService`.
+      # [""] rejects all, requires traefik v3.8.1+.
+      # https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-crd/#opt-providers-kubernetesCRD-crossProviderNamespaces
+      crossProviderNamespaces: [""]
     kubernetesIngress:
       enabled: false
     kubernetesGateway:
       enabled: true
+      # Allow `TraefikService` `backendRefs` such as `api@internal` from `HTTPRoute` in this namespace.
+      # https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-gateway/#opt-providers-kubernetesGateway-crossProviderNamespaces
+      crossProviderNamespaces:
+        - traefik
       statusAddress:
         service:
           # Copies the loadBalancerIP from the Traefik service to the status.address field of the Gateway resource
