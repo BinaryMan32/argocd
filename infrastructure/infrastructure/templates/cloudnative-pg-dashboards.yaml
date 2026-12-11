@@ -11,7 +11,7 @@ spec:
     # https://github.com/cloudnative-pg/grafana-dashboards
     repoURL: https://cloudnative-pg.github.io/grafana-dashboards
     chart: cluster
-    targetRevision: 0.0.5
+    targetRevision: 0.0.6
   destination:
     namespace: cnpg-system
     server: {{ .Values.destination.server }}
