@@ -1,0 +1,65 @@
+{{- with .Values.admin.configJob }}
+# Update the `admin_script` config through the admin API (the same call as Save in the admin UI).
+# Edits made in the UI only last until the next sync.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seaweedfs-admin-config
+  annotations:
+    # runs once the sync is applied and every resource is healthy, including the admin
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        # name and instance match the chart's admin NetworkPolicy rule allowing pods of this release
+        app.kubernetes.io/name: seaweedfs
+        app.kubernetes.io/instance: {{ $.Release.Name }}
+        app.kubernetes.io/component: admin-config
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        # curl_user in curlimages/curl
+        runAsUser: 100
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: put-config
+          image: "{{ .image.repository }}:{{ .image.tag }}"
+          # retries cover the admin restarting after the sync went healthy
+          command:
+            - curl
+            - --silent
+            - --show-error
+            - --fail-with-body
+            - --retry
+            - "30"
+            - --retry-delay
+            - "10"
+            - --retry-all-errors
+            - --request
+            - PUT
+            - --header
+            - "Content-Type: application/json"
+            - --data-binary
+            - "@/config/admin_script.json"
+            - http://seaweedfs-admin:12535/api/plugin/job-types/admin_script/config
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ ALL ]
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: seaweedfs-admin-config
+{{- end }}

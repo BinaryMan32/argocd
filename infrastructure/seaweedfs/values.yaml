@@ -318,6 +318,23 @@ admin:
           group: traefik.io
           kind: Middleware
           name: authelia
+  # PostSync job saving plugin job type configs (admin UI /plugin) through the admin API,
+  # see templates/seaweedfs-admin-config-job.yaml
+  configJob:
+    image:
+      repository: curlimages/curl
+      tag: 8.24.0
+    jobTypes:
+      admin_script:
+        # `weed shell` commands run on a schedule
+        # Leaves out from the default script:
+        # - `volume.fix.replication -apply`: when it runs while volume servers are down or not yet
+        #   registered with a restarted master (kured reboots, rollouts), it adds copies that
+        #   diverge and then can't be trimmed. Under-replication is repaired by hand instead.
+        script: |
+          volume.deleteEmpty -quietFor=24h -apply
+          s3.clean.uploads -timeAgo=24h
+        runIntervalMinutes: 17
 s3:
   httpRoute:
     enabled: true

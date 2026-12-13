@@ -1,0 +1,30 @@
+{{- with .Values.admin.configJob }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: seaweedfs-admin-config
+data:
+  # body of PUT /api/plugin/job-types/admin_script/config, runtime values are the job type's defaults
+  admin_script.json: |
+    {
+      "job_type": "admin_script",
+      "descriptor_version": 1,
+      "admin_config_values": {
+        "script": {"string_value": {{ .jobTypes.admin_script.script | toJson }}},
+        "run_interval_minutes": {"int64_value": "{{ .jobTypes.admin_script.runIntervalMinutes }}"}
+      },
+      "worker_config_values": {},
+      "admin_runtime": {
+        "enabled": true,
+        "detection_interval_minutes": {{ .jobTypes.admin_script.runIntervalMinutes }},
+        "detection_timeout_seconds": 300,
+        "max_jobs_per_detection": 1,
+        "global_execution_concurrency": 1,
+        "per_worker_execution_concurrency": 1,
+        "retry_limit": 0,
+        "retry_backoff_seconds": 30,
+        "job_type_max_runtime_seconds": 1800,
+        "execution_timeout_seconds": 1800
+      }
+    }
+{{- end }}
