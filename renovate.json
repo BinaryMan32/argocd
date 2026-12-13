@@ -84,7 +84,7 @@
       "description": "the libation UI (installed by init script) and cli cronjob open the same database",
       "matchPackageNames": [
         "rmcrackan/Libation",
-        "rmcrackan/libation"
+        "docker.io/rmcrackan/libation"
       ],
       "groupName": "libation"
     },
