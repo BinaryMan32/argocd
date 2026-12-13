@@ -302,24 +302,19 @@
           # volumes with more or fewer replicas than their replica placement (despite the metric name)
           - label: Under-replicated
             query: sum(SeaweedFS_master_under_replicated_volumes)
+          # failed disk checks, and volumes quarantined after repeated IO errors
           - label: Disk Errors
             query: >-
               sum(SeaweedFS_volumeServer_disk_error_status)
               + sum(SeaweedFS_volumeServer_io_quarantine)
-              + sum(SeaweedFS_volumeServer_read_only_volumes)
+          # `IsReadOnly` is the total, the other types are reasons that also count each volume
+          - label: Read-only
+            query: sum(SeaweedFS_volumeServer_read_only_volumes{type="IsReadOnly"})
           # each volume holds up to volumeSizeLimitMB, so slots run out before disk space
           - label: Volume Slots
             query: 100 * sum(SeaweedFS_volumeServer_volumes) / sum(SeaweedFS_volumeServer_max_volumes)
             format:
               type: percent
-          # 4xx excluded, clients occasionally get 403
-          - label: S3 5xx
-            query: sum(increase(SeaweedFS_s3_request_total{code=~"5.."}[24h])) or vector(0)
-            # increase() extrapolates, so round off fractional counts
-            format:
-              type: number
-              options:
-                maximumFractionDigits: 0
         # keyed by metric label, first matching rule wins
         # https://gethomepage.dev/configs/services/#block-highlighting
         highlight:
@@ -334,6 +329,12 @@
               - level: danger
                 when: gt
                 value: 0
+          # volumes are briefly read-only while they're moved or their server shuts down
+          Read-only:
+            numeric:
+              - level: warn
+                when: gt
+                value: 0
           Volume Slots:
             numeric:
               - level: danger
@@ -342,11 +343,6 @@
               - level: warn
                 when: gte
                 value: 75
-          S3 5xx:
-            numeric:
-              - level: warn
-                when: gt
-                value: 0
   - Traefik:
       icon: traefik.png
       href: "https://traefik.{{HOMEPAGE_VAR_DOMAIN_INTRANET}}/"
