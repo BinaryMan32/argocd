@@ -1,0 +1,80 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: seaweedfs
+spec:
+  groups:
+    - name: seaweedfs
+      rules:
+        # `under_replicated_volumes` counts volumes with more or fewer replicas than their replica placement
+        # (020 = 3 replicas), updated by the master every ~5 minutes.
+        # Volume servers restarting (kured reboots, rollouts) raise it for a few minutes until they register
+        # again, and nothing repairs it automatically, see `admin.configJob.jobTypes.admin_script` in values.yaml
+        # One alert per collection, the default collection has no `collection` label.
+        - alert: SeaweedFSReplicaCountMismatch
+          annotations:
+            summary: SeaweedFS volumes have the wrong number of replicas.
+            description: |-
+              {{`{{ $value }}`}} SeaweedFS volumes in {{`{{ with $labels.collection }}`}}collection "{{`{{ . }}`}}"{{`{{ else }}`}}the default collection{{`{{ end }}`}} have more or fewer replicas than their replica placement.
+              List them with `volume.fix.replication` (without `-apply`) in `weed shell`.
+          expr: |
+            sum by (namespace, job, collection) (SeaweedFS_master_under_replicated_volumes) > 0
+          for: 30m
+          labels:
+            severity: warning
+
+        # Each volume holds up to `volumeSizeLimitMB`, so slots run out before disk space.
+        # Per rack (one `job` per volume StatefulSet), since 020 placement needs a free slot in every rack.
+        - alert: SeaweedFSVolumeSlotsFilling
+          annotations:
+            summary: SeaweedFS volume slots are filling up.
+            description: |-
+              {{`{{ $labels.job }}`}} has {{`{{ $value | printf "%.0f" }}`}}% of its volume slots in use.
+              New volumes can't be created once a rack is full, grow the volume servers' `dataDirs` size.
+          expr: |
+            100 * sum by (namespace, job) (SeaweedFS_volumeServer_volumes)
+              / sum by (namespace, job) (SeaweedFS_volumeServer_max_volumes) >= 75
+          for: 30m
+          labels:
+            severity: warning
+
+        # The volume server's periodic check of a data directory failed (statfs error or timeout, or failed or
+        # very slow IO probe). It stops reporting the disk's volumes to the master until a check succeeds.
+        - alert: SeaweedFSDiskError
+          annotations:
+            summary: SeaweedFS volume server disk check is failing.
+            description: |-
+              {{`{{ $labels.pod }}`}} can't use {{`{{ $labels.name }}`}}, so its volumes are missing a replica.
+              Check the volume server logs for "is not healthy".
+          expr: |
+            max by (namespace, job, pod, name) (SeaweedFS_volumeServer_disk_error_status) > 0
+          for: 5m
+          labels:
+            severity: warning
+
+        # Replicas with repeated IO errors are made read-only and no longer reported to the master. It doesn't clear
+        # on its own: the data is kept in case it's the last good replica, until the volume is marked writable.
+        - alert: SeaweedFSVolumesQuarantined
+          annotations:
+            summary: SeaweedFS quarantined volumes after IO errors.
+            description: |-
+              {{`{{ $value }}`}} {{`{{ $labels.kind }}`}} replicas on {{`{{ $labels.pod }}`}} are quarantined after repeated IO errors.
+              Check the volume server logs for "quarantined after".
+          expr: |
+            sum by (namespace, job, pod, kind) (SeaweedFS_volumeServer_io_quarantine) > 0
+          for: 5m
+          labels:
+            severity: warning
+
+        # Below the minimum free space every volume on the disk is read-only. Usually the slot alert fires first,
+        # but volumes growing toward `volumeSizeLimitMB` can fill the disk without new volumes.
+        - alert: SeaweedFSDiskSpaceLow
+          annotations:
+            summary: SeaweedFS volume server disk space is low.
+            description: |-
+              {{`{{ $value }}`}} volumes on {{`{{ $labels.pod }}`}} are read-only because its disk is below the minimum free space.
+          expr: |
+            sum by (namespace, job, pod) (SeaweedFS_volumeServer_read_only_volumes{type="isDiskSpaceLow"}) > 0
+          for: 30m
+          labels:
+            severity: warning
