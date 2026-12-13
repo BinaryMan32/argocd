@@ -5,7 +5,7 @@
 set -euo pipefail
 
 # renovate: datasource=github-releases depName=rmcrackan/Libation
-LIBATION_VERSION=v14.2.5
+LIBATION_VERSION=v14.3.0
 
 LIBATION_FILES="${LIBATION_FILES_DIR:-${HOME}/Libation}"
 # populated by migrate-settings.sh, moved into place before libation starts
