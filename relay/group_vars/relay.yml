@@ -16,6 +16,10 @@ forwarded_udp_ports:
   # WireGuard VPN
   - 14585
 
+# Countries allowed to connect to HTTPS, as lowercase codes used by ipdeny.com, see README.md
+allowed_countries:
+  - us
+
 # HTTPS from HAProxy to the cluster end of the tunnel, which forwards it to Traefik,
 # see forwards in infrastructure/relay/values.yaml
 https_cluster_port: 6443

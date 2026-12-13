@@ -1,0 +1,37 @@
+#!/bin/sh
+{{ ansible_managed | comment }}
+# Downloads the IPv4 address ranges of the countries allowed to connect to the HAProxy https frontend,
+# and reloads HAProxy when they changed, see README.md
+set -eu
+
+list=/etc/haproxy/allowed-addresses.lst
+# In the same directory, so mv replaces the list in one step
+tmp=$(mktemp "$list.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+
+# Any failure keeps the old list, since a broken list would block most clients
+for country in {{ allowed_countries | join(' ') }}; do
+	before=$(wc -l < "$tmp")
+	curl --fail --silent --show-error --max-time 60 --retry 3 \
+		"https://www.ipdeny.com/ipblocks/data/aggregated/$country-aggregated.zone" >> "$tmp"
+	if [ $(( $(wc -l < "$tmp") - before )) -lt 100 ]; then
+		echo "Fewer than 100 address ranges for $country, keeping the old list" >&2
+		exit 1
+	fi
+done
+
+if grep -v -q -E '^[0-9]{1,3}(\.[0-9]{1,3}){3}/[0-9]{1,2}$' "$tmp"; then
+	echo "Downloaded list contains a line that isn't an IPv4 range, keeping the old list" >&2
+	exit 1
+fi
+
+if cmp -s "$tmp" "$list"; then
+	echo "Unchanged: $(wc -l < "$list") address ranges"
+	exit 0
+fi
+
+chmod 0644 "$tmp"
+mv "$tmp" "$list"
+echo "Updated: $(wc -l < "$list") address ranges"
+# HAProxy only reads the list when it starts or reloads. Does nothing if HAProxy isn't running.
+systemctl try-reload-or-restart haproxy

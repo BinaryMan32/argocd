@@ -34,6 +34,9 @@ frontend https
 	# Wait for the TLS ClientHello, and close connections without a hostname (SNI),
 	# e.g. scanners connecting to the IP address. Traefik checks the hostname.
 	tcp-request inspect-delay 5s
+	# Close connections from outside the allowed countries, see README.md.
+	# A content rule, not a connection rule, so the rejected connections are logged.
+	tcp-request content reject unless { src -f /etc/haproxy/allowed-addresses.lst }
 	# Close connections without a hostname
 	tcp-request content reject unless { req.ssl_sni -m found }
 	default_backend cluster

@@ -69,6 +69,29 @@ Each connection starts with a PROXY protocol header containing the client IP add
 client → VPS public IP:443 → HAProxy → tunnel → cluster pod → Traefik websecure-relay
 ```
 
+HAProxy also closes connections from outside the countries in `allowed_countries` in
+[group_vars/relay.yml](./group_vars/relay.yml), currently only the US. This only applies to HTTPS on
+the relay: the VPN port isn't filtered, so connect to the VPN first when abroad, and clients at home
+don't go through the relay, see [DNS](#dns). It cuts down on scanners, but most of them run on US
+cloud servers, so it doesn't replace authentication.
+
+The country address ranges come from [ipdeny.com][], which builds them from the regional internet
+registries' records. HAProxy reads them from `/etc/haproxy/allowed-addresses.lst`.
+`update-haproxy-allowed-addresses.timer` downloads them weekly and reloads HAProxy when they changed.
+It keeps the old list if a download fails or looks wrong. Each playbook run also updates the list,
+so a change to `allowed_countries` takes effect right away. Only IPv4 is filtered, since the
+relay has no IPv6 address in DNS and the Cloud Firewall only allows IPv4 on `443`.
+
+Check the last update, and connections closed by the country filter (`PR` in the log):
+
+```sh
+ansible relay -a "systemctl status update-haproxy-allowed-addresses.service"
+```
+
+```sh
+ansible relay -m shell -a "journalctl -u haproxy --since today | grep ' PR '"
+```
+
 A hostname also needs an HTTPRoute on the `traefik-external` Gateway, which makes external-dns create
 its DNS record.
 
@@ -119,3 +142,4 @@ and reboot at 10:00 UTC when an update requires it.
    and `vps.address` if the IP address changed.
 
 [Ansible]: https://docs.ansible.com/
+[ipdeny.com]: https://www.ipdeny.com/ipblocks/

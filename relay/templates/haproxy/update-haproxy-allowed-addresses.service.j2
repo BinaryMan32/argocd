@@ -1,0 +1,11 @@
+{{ ansible_managed | comment }}
+# Started by update-haproxy-allowed-addresses.timer, see README.md
+
+[Unit]
+Description=Update the HAProxy allowed address list
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/update-haproxy-allowed-addresses

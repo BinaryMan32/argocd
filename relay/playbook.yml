@@ -9,6 +9,7 @@
     - name: Install packages
       ansible.builtin.apt:
         name:
+          - curl
           - haproxy
           - nftables
           - unattended-upgrades
@@ -86,6 +87,38 @@
         name: wg-quick@wg0
         enabled: true
         state: started
+
+    - name: HAProxy allowed address list script
+      ansible.builtin.template:
+        src: templates/haproxy/update-haproxy-allowed-addresses.j2
+        dest: /usr/local/sbin/update-haproxy-allowed-addresses
+        mode: "0755"
+
+    - name: HAProxy allowed address list units
+      ansible.builtin.template:
+        src: "templates/haproxy/{{ item }}.j2"
+        dest: "/etc/systemd/system/{{ item }}"
+        mode: "0644"
+      loop:
+        - update-haproxy-allowed-addresses.service
+        - update-haproxy-allowed-addresses.timer
+      register: allowed_addresses_units
+
+    # Before the HAProxy config, which doesn't load without the list. Also picks up
+    # changes to allowed_countries right away, instead of at the next timer run.
+    - name: Update HAProxy allowed address list
+      ansible.builtin.command: /usr/local/sbin/update-haproxy-allowed-addresses
+      register: allowed_addresses_update
+      changed_when: allowed_addresses_update.stdout is search('Updated')
+
+    # Skipped in a dry run that creates the units, since systemd can't find them yet
+    - name: Enable HAProxy allowed address list updates
+      ansible.builtin.systemd_service:
+        name: update-haproxy-allowed-addresses.timer
+        enabled: true
+        state: started
+        daemon_reload: "{{ allowed_addresses_units is changed }}"
+      when: not (ansible_check_mode and allowed_addresses_units is changed)
 
     - name: HAProxy config
       ansible.builtin.template:

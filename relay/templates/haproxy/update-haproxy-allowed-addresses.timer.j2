@@ -1,0 +1,13 @@
+{{ ansible_managed | comment }}
+
+[Unit]
+Description=Update the HAProxy allowed address list weekly
+
+[Timer]
+OnCalendar=weekly
+RandomizedDelaySec=1h
+# Catches up after the VPS was off at the scheduled time
+Persistent=true
+
+[Install]
+WantedBy=timers.target
