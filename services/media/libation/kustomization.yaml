@@ -12,6 +12,8 @@ resources:
   - ./resources/sealed-secret-libation-audiobookshelf-api-key.yaml
   - ./resources/sealed-secret-libation-master-key.yaml
   - ./resources/service.yaml
+generatorOptions:
+  disableNameSuffixHash: true
 configMapGenerator:
   - name: libation-init
     files:

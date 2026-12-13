@@ -89,6 +89,8 @@ The init script merges them into `Settings.json` with
 window sizes and other UI state alone.
 The CronJob merges the settings into its generated config as well, so changes take effect without starting the UI.
 Changes made to these settings in the UI are reverted on pod startup.
+If the UI is already running when the managed settings are changed,
+restart the Deployment to apply them.
 
 ## Migrating desktop settings
 
