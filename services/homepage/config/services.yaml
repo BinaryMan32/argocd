@@ -322,7 +322,7 @@
         # keyed by metric label, first matching rule wins
         # https://gethomepage.dev/configs/services/#block-highlighting
         highlight:
-          # 020 placement keeps 3 copies, so one missing copy is a warning
+          # 020 placement keeps 3 replicas, so one missing replica is a warning
           Under-replicated:
             numeric:
               - level: warn

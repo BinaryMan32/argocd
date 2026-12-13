@@ -12,7 +12,7 @@ seaweedfs:
     # A larger limit than a typical bucket size will artificially limit the number of buckets.
     # Buckets allocate additional volumes as their size increases.
     volumeSizeLimitMB: 4096
-    # Set default replication (0 copies in different datacenters, 2 copies in different racks, 0 copies in same rack)
+    # Set default replication (0 replicas in different datacenters, 2 replicas in different racks, 0 replicas in same rack)
     defaultReplication: "020"
     data:
       type: persistentVolumeClaim
@@ -72,7 +72,7 @@ seaweedfs:
     replicas: 1
     nodeSelector: |
       kubernetes.io/arch: arm64
-    # Set default replication (0 copies in different datacenters, 2 copies in different racks, 0 copies in same rack)
+    # Set default replication (0 replicas in different datacenters, 2 replicas in different racks, 0 replicas in same rack)
     defaultReplicaPlacement: "020"
     secretExtraEnvironmentVars:
       # `jwt.filer_signing.key`: the filer requires JWTs for HTTP writes and IAM gRPC (the embedded S3
@@ -329,7 +329,7 @@ admin:
         # `weed shell` commands run on a schedule
         # Leaves out from the default script:
         # - `volume.fix.replication -apply`: when it runs while volume servers are down or not yet
-        #   registered with a restarted master (kured reboots, rollouts), it adds copies that
+        #   registered with a restarted master (kured reboots, rollouts), it adds replicas that
         #   diverge and then can't be trimmed. Under-replication is repaired by hand instead.
         script: |
           volume.deleteEmpty -quietFor=24h -apply
