@@ -10,6 +10,9 @@ LIBATION_VERSION=v14.3.0
 LIBATION_FILES="${LIBATION_FILES_DIR:-${HOME}/Libation}"
 # populated by migrate-settings.sh, moved into place before libation starts
 IMPORT_DIR="${HOME}/libation-import"
+# config/settings.json and config/merge-settings.py, mounted from the libation-settings configmap
+MANAGED_SETTINGS_FILE=/managed-settings/settings.json
+MERGE_SETTINGS_SCRIPT=/managed-settings/merge-settings.py
 
 # the container filesystem survives container restarts, but not a new pod
 if [[ "$(cat /usr/lib/libation/.version 2>/dev/null)" != "${LIBATION_VERSION}" ]]; then
@@ -44,6 +47,17 @@ if [[ -d "${IMPORT_DIR}" ]]; then
   fi
   mv "${IMPORT_DIR}" "${LIBATION_FILES}"
   chown -R abc:abc "${LIBATION_FILES}"
+fi
+
+# the settings dialog can't be saved safely: without an OS keyring it forces token encryption off,
+# so settings that differ from libation's defaults are kept in git and restored at every start
+# libation also stores window sizes and other ui state in Settings.json, so merge instead of replacing it
+settings="${LIBATION_FILES}/Settings.json"
+if [[ -f "${settings}" ]]; then
+  python3 -I "${MERGE_SETTINGS_SCRIPT}" "${MANAGED_SETTINGS_FILE}" "${settings}"
+  chown abc:abc "${settings}"
+else
+  echo "**** no ${settings} yet, managed settings apply from the next start ****"
 fi
 
 # replace the default terminal with libation, RESTART_APP relaunches it if closed

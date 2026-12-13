@@ -17,6 +17,8 @@ DOWNLOADS_DIR=${DOWNLOADS_DIR:-/tmp/DownloadsInProgress}
 PROGRESS_SECONDS=${PROGRESS_SECONDS:-60}
 # liberate.sh copied Settings.json here, so changes don't reach the UI's settings
 SETTINGS_FILE=${SETTINGS_FILE:-${LIBATION_CONFIG_INTERNAL:-/config-internal}/Settings.json}
+# config/settings.json, the same settings install-libation.sh restores for the ui
+MANAGED_SETTINGS_FILE=${MANAGED_SETTINGS_FILE:-/managed-settings/settings.json}
 # liberate exits 0 even when books fail, and only reports them on stderr
 STDERR_FILE=${STDERR_FILE:-/tmp/liberate-stderr.log}
 
@@ -99,7 +101,8 @@ run_watched() {
 # like "Decrypt failed", the cause and exception are only in the log
 # stdout, not stderr, so stderr is still only failures reported by liberate
 # no theme, the default writes color codes
-jq '.Serilog.WriteTo = [{
+# apply managed settings, so changes in git don't wait for the ui to start and apply them
+jq --slurpfile managed "$MANAGED_SETTINGS_FILE" '. + $managed[0] | .Serilog.WriteTo = [{
   Name: "Console",
   Args: {
     outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss} [{Level:u3}] {Message:lj}{NewLine}{Exception}",

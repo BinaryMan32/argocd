@@ -74,6 +74,10 @@ spec:
           - mountPath: /custom-cont-init.d
             name: init
             readOnly: true
+          # not in /custom-cont-init.d, which runs every file in it
+          - mountPath: /managed-settings
+            name: settings
+            readOnly: true
           - mountPath: /dev/shm
             name: shm
           - mountPath: /secrets/libation-master-key
@@ -90,6 +94,9 @@ spec:
           configMap:
             name: libation-init
             defaultMode: 0755
+        - name: settings
+          configMap:
+            name: libation-settings
         # docker default 64Mi is too small, linuxserver recommends 1gb
         - name: shm
           emptyDir:

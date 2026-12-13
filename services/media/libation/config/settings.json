@@ -1,0 +1,16 @@
+{
+  "AutoScan": true,
+  "BadBook": "Retry",
+  "Books": "/mnt/nfs/media/media/audiobooks/audible",
+  "CreationTime": "Published",
+  "DownloadCoverArt": true,
+  "DownloadEpisodes": false,
+  "DownloadSpeedLimit": 33554432,
+  "FolderTemplate": "<first author>/<if bookseries-><series>/<series#>-<-if bookseries><title short> - [<id>]",
+  "ImportEpisodes": false,
+  "LastWriteTime": "Added",
+  "Request_xHE_AAC": true,
+  "SpatialAudioCodec": "AC_4",
+  "TokenStorageMethod": "Encrypted",
+  "UseWidevine": true
+}

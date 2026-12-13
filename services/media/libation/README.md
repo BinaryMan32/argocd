@@ -75,6 +75,21 @@ volume and its backups only hold encrypted tokens:
 ./create-sealed-secret-master-key.sh
 ```
 
+## Managed settings
+
+Libation's Settings dialog only looks for an OS keyring, so in the container it
+forces "Store authentication tokens encrypted" off. Saving the dialog for any
+reason sets `TokenStorageMethod` to `Plaintext`, and its prompt offers to
+decrypt the existing tokens. Close it with Cancel.
+
+Instead, settings that differ from libation's defaults, plus
+`TokenStorageMethod`, are kept in [config/settings.json](./config/settings.json).
+The init script merges them into `Settings.json` with
+[config/merge-settings.py](./config/merge-settings.py) at every start, leaving
+window sizes and other UI state alone.
+The CronJob merges the settings into its generated config as well, so changes take effect without starting the UI.
+Changes made to these settings in the UI are reverted on pod startup.
+
 ## Migrating desktop settings
 
 Create the encryption key secret first. With the deployment scaled to 1 and the desktop Libation closed, run:
