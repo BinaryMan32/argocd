@@ -299,8 +299,9 @@
         type: prometheusmetric
         url: http://kube-prometheus-stack-prometheus.kube-prometheus-stack:9090
         metrics:
+          # volumes with more or fewer replicas than their replica placement (despite the metric name)
           - label: Under-replicated
-            query: sum(SeaweedFS_master_under_replicated_volumes) + sum(SeaweedFS_master_replica_placement_mismatch)
+            query: sum(SeaweedFS_master_under_replicated_volumes)
           - label: Disk Errors
             query: >-
               sum(SeaweedFS_volumeServer_disk_error_status)
