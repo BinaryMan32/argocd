@@ -3,6 +3,9 @@ kind: Application
 metadata:
   name: k8s-gateway
   namespace: argocd
+  annotations:
+    # Client-side diff merges ports by port number only, hiding 53/TCP next to 53/UDP
+    argocd.argoproj.io/compare-options: ServerSideDiff=true
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
@@ -65,3 +68,5 @@ spec:
     automated: {}
     syncOptions:
       - CreateNamespace=true
+      # Client-side apply drops 53/TCP for the same reason as client-side diff
+      - ServerSideApply=true
