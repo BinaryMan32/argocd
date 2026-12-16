@@ -12,5 +12,5 @@ labels:
 images:
   - name: alpine
     newName: alpine
-    newTag: "3.25.0"
+    newTag: "3.25.1"
 buildMetadata: [managedByLabel]
