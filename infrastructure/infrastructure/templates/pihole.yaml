@@ -26,7 +26,7 @@ spec:
         dnsmasq:
           customDnsEntries:
             - server=/{{ .Values.domain.intranet }}/{{ .Values.ipAddress.k8sGateway }}
-            - server=/8.168.192.in-addr.arpa/{{ .Values.ipAddress.k8sGateway }}
+            - server=/8.168.192.in-addr.arpa/{{ .Values.ipAddress.router }}
 
             - server=/{{ .Values.domain.k8s }}/{{ .Values.ipAddress.router }}
 
