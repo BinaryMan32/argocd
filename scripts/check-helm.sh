@@ -41,5 +41,12 @@ for chart in $(find . -name Chart.yaml); do
         echo "building helm dependencies"
         helm dependency build "${chart_dir}" --repository-config "${REPOSITORY_CONFIG}"
     fi
-    helm template "$(basename "${chart_dir}")" "${chart_dir}" --values "${chart_dir}/values.yaml" --api-versions monitoring.coreos.com/v1 > /dev/null
+    extra_args=()
+    case "${chart_dir}" in
+        # Same as skipSchemaValidation in infrastructure/infrastructure/templates/authelia.yaml:
+        # Helm >= 4.3.3 no longer resolves the chart's remote schema $refs.
+        # https://github.com/helm/helm/issues/33046
+        ./infrastructure/authelia) extra_args+=(--skip-schema-validation) ;;
+    esac
+    helm template "$(basename "${chart_dir}")" "${chart_dir}" --values "${chart_dir}/values.yaml" --api-versions monitoring.coreos.com/v1 "${extra_args[@]}" > /dev/null
 done
