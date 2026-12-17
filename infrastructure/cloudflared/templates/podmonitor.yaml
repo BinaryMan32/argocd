@@ -6,5 +6,8 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/name: cloudflared
+  # Tells the tunnels apart in metrics
+  podTargetLabels:
+    - app.kubernetes.io/instance
   podMetricsEndpoints:
     - port: metrics

@@ -1,12 +1,17 @@
-# override from ArgoCD App
-# UUID of the locally-managed tunnel, see README.md
-tunnelId: ""
-# Zone whose subdomains are routed through the tunnel
-domain: ""
+# override from ArgoCD App: one cloudflared Deployment per locally-managed tunnel, see README.md
+# <name>:
+#   # UUID of the tunnel
+#   tunnelId: ""
+#   # Zone whose subdomains are routed through the tunnel
+#   domain: ""
+# Credentials are read from Secret cloudflared-<name>-tunnel-credentials
+tunnels: {}
 
-# Traefik service receiving all tunnel traffic, see infrastructure/traefik
+# Traefik service receiving all tunnel traffic, see infrastructure/traefik.
+# Shared by all tunnels: each one only forwards hostnames in its own domain.
 origin: http://traefik-cloudflare.traefik.svc.cluster.local:80
 
+# per tunnel
 replicas: 2
 
 # Addresses of region1.v2.argotunnel.com and region2.v2.argotunnel.com, allowed by

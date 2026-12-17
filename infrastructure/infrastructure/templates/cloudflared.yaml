@@ -15,8 +15,10 @@ spec:
       valueFiles:
         - values.yaml
       valuesObject:
-        tunnelId: {{ .Values.cloudflare.tunnelId | quote }}
-        domain: {{ .Values.domain.public }}
+        tunnels:
+          griffin:
+            tunnelId: {{ .Values.cloudflare.tunnelId | quote }}
+            domain: {{ .Values.domain.public }}
   destination:
     namespace: cloudflare
     server: {{ .Values.destination.server }}

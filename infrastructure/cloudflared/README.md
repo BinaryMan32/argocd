@@ -1,7 +1,8 @@
 # cloudflared
 
-Runs a [Cloudflare Tunnel][tunnel] connector, which exposes services on the
-`wildfreddy.net` domain without opening any ports on the router.
+Runs a [Cloudflare Tunnel][tunnel] connector for each tunnel in `tunnels`, which exposes services
+without opening any ports on the router. There is one tunnel, `griffin`, for the
+`wildfreddy.net` domain.
 Cloudflare terminates TLS using its free Universal SSL certificate, which covers
 `wildfreddy.net` and `*.wildfreddy.net`, so services must use single level
 subdomains such as `argocd-github-webhook.wildfreddy.net`.
@@ -12,6 +13,8 @@ client → Cloudflare edge (TLS) → tunnel → cloudflared
   → traefik-cloudflare Gateway → HTTPRoute → service
 ```
 
+* Each tunnel has its own Deployment `cloudflared-<tunnel>`, ConfigMap and credentials Secret.
+  All of them forward to the same `web-cloudflare` entrypoint, but each one only forwards its own domain.
 * The tunnel is [locally-managed][local]: routing rules are in
   [configmap.yaml](./templates/configmap.yaml) instead of the Cloudflare dashboard.
   All `*.wildfreddy.net` traffic is sent to Traefik, so routing for individual
@@ -39,14 +42,23 @@ client → Cloudflare edge (TLS) → tunnel → cloudflared
    ```
 
 3. Set `cloudflare.tunnelId` in [values.yaml](../infrastructure/values.yaml) to the tunnel UUID.
-4. Run [create-sealed-secret-tunnel-credentials.sh](./create-sealed-secret-tunnel-credentials.sh)
-   to create the `cloudflared-tunnel-credentials` sealed secret.
+4. Run [create-sealed-secret-tunnel-credentials.sh](./create-sealed-secret-tunnel-credentials.sh) `griffin`
+   to create the `cloudflared-griffin-tunnel-credentials` sealed secret.
    Then delete the local credentials file and `~/.cloudflared/cert.pem`.
    `cert.pem` can create and delete tunnels in the account, and can be recreated
    with `cloudflared tunnel login` when needed.
 5. remove `~/.cloudflared`
 6. uninstall `cloudflared`
 7. Set up [external-dns](../external-dns/README.md).
+
+## Adding a Tunnel
+
+1. Create the tunnel as in [Initial Setup](#initial-setup), logging in to the
+   Cloudflare account that owns the tunnel's domain.
+2. Run [create-sealed-secret-tunnel-credentials.sh](./create-sealed-secret-tunnel-credentials.sh) `<tunnel>`
+   to create the `cloudflared-<tunnel>-tunnel-credentials` sealed secret.
+3. Add the tunnel to `tunnels` in [cloudflared.yaml](../infrastructure/templates/cloudflared.yaml),
+   with its `tunnelId` and `domain`.
 
 ## Verification
 
@@ -58,7 +70,7 @@ dashboard log streams aren't available.
 Check that the tunnel connected:
 
 ```sh
-kubectl -n cloudflare logs deployment/cloudflared | grep "Registered tunnel connection"
+kubectl -n cloudflare logs deployment/cloudflared-griffin | grep "Registered tunnel connection"
 ```
 
 ## Adding a Service

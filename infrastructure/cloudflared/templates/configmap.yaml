@@ -1,16 +1,20 @@
+{{- range $name, $tunnel := .Values.tunnels }}
+---
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: cloudflared
+  name: cloudflared-{{ $name }}
 data:
   # https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/configuration-file/
   config.yaml: |
-    tunnel: {{ .Values.tunnelId | quote }}
+    tunnel: {{ required "tunnels.<name>.tunnelId is required" $tunnel.tunnelId | quote }}
     credentials-file: /etc/cloudflared/creds/credentials.json
     metrics: 0.0.0.0:2000
     no-autoupdate: true
     ingress:
-      # Routing for individual hosts is done by HTTPRoutes on the traefik-cloudflare Gateway
-      - hostname: "*.{{ .Values.domain }}"
-        service: {{ .Values.origin }}
+      # Routing for individual hosts is done by the HTTPRoutes on this tunnel's Gateway.
+      # Only this tunnel's domain is forwarded, so it can't reach routes for another tunnel's domain.
+      - hostname: "*.{{ required "tunnels.<name>.domain is required" $tunnel.domain }}"
+        service: {{ $.Values.origin }}
       - service: http_status:404
+{{- end }}
