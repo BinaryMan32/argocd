@@ -1,33 +1,45 @@
-{{- if .Values.cloudflare.gateway.listeners.http }}
-# Receives traffic from the Cloudflare Tunnel, see infrastructure/cloudflared.
-# TLS is terminated by Cloudflare, so listeners use plain HTTP.
+{{- /*
+One Gateway per Cloudflare Tunnel, see infrastructure/cloudflared.
+All of them receive traffic on the web-cloudflare entrypoint. Each tunnel only forwards
+hostnames in its own domain, so it only reaches routes on its own Gateway.
+TLS is terminated by Cloudflare, so listeners use plain HTTP.
+*/ -}}
+{{- range $gateway, $config := .Values.cloudflare.gateways }}
+{{- if $config.listeners.http }}
+---
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
-  name: traefik-cloudflare
+  name: {{ $gateway }}
   annotations:
     # external-dns creates a proxied CNAME to the tunnel for each attached HTTPRoute hostname.
     # Required: otherwise external-dns would use status.addresses, which is the intranet IP.
-    external-dns.kubernetes.io/target: {{ required "cloudflare.target is required" .Values.cloudflare.target | quote }}
+    external-dns.kubernetes.io/target: {{ required "cloudflare.gateways.<name>.target is required" $config.target | quote }}
 spec:
   gatewayClassName: traefik
   listeners:
-{{- range $name, $listener := .Values.cloudflare.gateway.listeners.http }}
+{{- range $name, $listener := $config.listeners.http }}
     - name: {{ $name }}
       # must match the web-cloudflare entrypoint port
       port: {{ index $.Values.traefik.ports "web-cloudflare" "port" }}
       protocol: HTTP
       hostname: {{ $listener.hostname | quote }}
       allowedRoutes:
-{{- if $listener.namespace }}
+{{- if $listener.namespaces }}
         namespaces:
           from: Selector
           selector:
-            matchLabels:
-              kubernetes.io/metadata.name: {{ $listener.namespace }}
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: In
+                values:
+{{- range $listener.namespaces }}
+                  - {{ . }}
+{{- end }}
 {{- else }}
         namespaces:
           from: Same
+{{- end }}
 {{- end }}
 {{- end }}
 {{- end }}

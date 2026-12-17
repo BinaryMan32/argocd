@@ -15,11 +15,17 @@ external:
     listeners:
       https: {}
 cloudflare:
-  # override from ArgoCD App: <tunnel UUID>.cfargotunnel.com
-  target: ""
-  gateway:
-    listeners:
-      http: {}
+  # override from ArgoCD App: one Gateway per tunnel, see templates/cloudflare-gateway.yaml
+  # <Gateway name>:
+  #   # <tunnel UUID>.cfargotunnel.com
+  #   target: ""
+  #   listeners:
+  #     http:
+  #       <listener name>:
+  #         hostname: ""
+  #         # routes are allowed from these namespaces, or else the traefik namespace
+  #         namespaces: []
+  gateways: {}
 
 # started from https://doc.traefik.io/traefik/v3.4/setup/kubernetes/
 # https://github.com/traefik/traefik-helm-chart/blob/master/traefik/values.yaml

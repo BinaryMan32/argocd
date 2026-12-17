@@ -59,6 +59,8 @@ client → Cloudflare edge (TLS) → tunnel → cloudflared
    to create the `cloudflared-<tunnel>-tunnel-credentials` sealed secret.
 3. Add the tunnel to `tunnels` in [cloudflared.yaml](../infrastructure/templates/cloudflared.yaml),
    with its `tunnelId` and `domain`.
+4. Add a Gateway for the tunnel to `cloudflare.gateways` in [traefik.yaml](../infrastructure/templates/traefik.yaml),
+   with `target` set to `<tunnel UUID>.cfargotunnel.com`.
 
 ## Verification
 
@@ -75,7 +77,7 @@ kubectl -n cloudflare logs deployment/cloudflared-griffin | grep "Registered tun
 
 ## Adding a Service
 
-1. Add a listener to `cloudflare.gateway.listeners.http` in
+1. Add a listener to `cloudflare.gateways.traefik-cloudflare.listeners.http` in
    [traefik.yaml](../infrastructure/templates/traefik.yaml), using a hostname
    `<name>.{{ .Values.domain.public }}` and the service namespace.
 2. Add an HTTPRoute with `parentRefs` set to Gateway `traefik-cloudflare` in namespace `traefik`.
