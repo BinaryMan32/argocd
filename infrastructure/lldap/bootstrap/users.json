@@ -17,6 +17,7 @@
     "argocd-default-ops",
     "argocd-infrastructure-ops",
     "argocd-media-ops",
+    "argocd-panakal-art-ltd-ops",
     "argocd-play-when-ops",
     "argocd-services-ops",
     "bazarr",

@@ -19,6 +19,9 @@ data:
 
     g, argocd-media-ops, proj:media:ops
 
+    g, argocd-panakal-art-ltd-ops, proj:panakal-art-ltd-stage:ops
+    g, argocd-panakal-art-ltd-ops, proj:panakal-art-ltd-prod:ops
+
     g, argocd-play-when-ops, proj:play-when:ops
     g, argocd-play-when-ops, proj:play-when-dev:ops
     g, argocd-play-when-ops, proj:play-when-stage:ops
