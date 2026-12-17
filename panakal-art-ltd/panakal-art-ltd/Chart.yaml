@@ -1,0 +1,5 @@
+apiVersion: v2
+name: panakal-art-ltd
+description: Panakal Art Ltd Project
+type: application
+version: 0.1.0

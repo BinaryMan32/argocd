@@ -1,0 +1,31 @@
+{{- range $environment := .Values.environments }}
+{{- $name := printf "panakal-art-ltd-%s" $environment }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: {{ $name }}
+  namespace: argocd
+  # Finalizer that ensures that project is not deleted until it is not referenced by any application
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  description: Panakal Art Ltd {{ $environment | title }}
+  # The argocd repository and the Helm charts in each application's repository
+  sourceRepos:
+  - {{ $.Values.source.repoGroup }}/*
+  # Applications and ApplicationSets in the environment's namespace may use this project
+  sourceNamespaces:
+  - {{ $name }}
+  destinations:
+  - namespace: {{ $name }}
+    server: {{ $.Values.destination.server }}
+  roles:
+  - name: ops
+    description: Read-only access plus sync
+    policies:
+    - p, proj:{{ $name }}:ops, applications, get, {{ $name }}/*, allow
+    - p, proj:{{ $name }}:ops, applications, sync, {{ $name }}/*, allow
+    - p, proj:{{ $name }}:ops, applicationsets, get, {{ $name }}/*, allow
+    - p, proj:{{ $name }}:ops, logs, get, {{ $name }}/*, allow
+{{- end }}

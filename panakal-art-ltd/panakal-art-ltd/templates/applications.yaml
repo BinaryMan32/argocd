@@ -1,0 +1,26 @@
+{{- range $environment := .Values.environments }}
+{{- $name := printf "panakal-art-ltd-%s" $environment }}
+---
+# Deploys environments/<environment> from the Panakal Art Ltd argocd repository,
+# which contains the ApplicationSet for the environment's applications.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ $name }}
+  namespace: {{ $name }}
+  labels:
+    environment: {{ $environment }}
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: {{ $name }}
+  source:
+    repoURL: {{ $.Values.source.repoURL }}
+    targetRevision: {{ $.Values.source.targetRevision }}
+    path: environments/{{ $environment }}
+  destination:
+    namespace: {{ $name }}
+    server: {{ $.Values.destination.server }}
+  syncPolicy:
+    automated: {}
+{{- end }}
