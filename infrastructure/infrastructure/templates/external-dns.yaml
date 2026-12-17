@@ -29,6 +29,11 @@ spec:
             zone-id-filter:
               - {{ .Values.cloudflare.zoneId | quote }}
               - {{ .Values.cloudflare.playwhenZoneId | quote }}
+        tunnel-panakal-art-ltd:
+          domainFilters:
+            - {{ .Values.domain.panakalArtLtd }}
+          extraArgs:
+            zone-id-filter: {{ .Values.cloudflare.panakalArtLtd.zoneId | quote }}
   destination:
     namespace: cloudflare
     server: {{ .Values.destination.server }}

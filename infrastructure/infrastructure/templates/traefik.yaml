@@ -204,6 +204,16 @@ spec:
                     namespaces:
                       - argocd
             {{- end }}
+            traefik-cloudflare-panakal-art-ltd:
+              target: "{{ .Values.cloudflare.panakalArtLtd.tunnelId }}.cfargotunnel.com"
+              listeners:
+                http:
+                  # Hostnames are <app>-stage and <app>, see panakal-art-ltd/README.md
+                  panakal-art-ltd:
+                    hostname: "*.{{ .Values.domain.panakalArtLtd }}"
+                    namespaces:
+                      - panakal-art-ltd-stage
+                      - panakal-art-ltd-prod
         # https://github.com/traefik/traefik-helm-chart/blob/master/traefik/values.yaml
         traefik:
           service:

@@ -12,3 +12,7 @@ dependencies:
   alias: relay
   repository: https://kubernetes-sigs.github.io/external-dns/
   version: 1.24.0
+- name: external-dns
+  alias: tunnel-panakal-art-ltd
+  repository: https://kubernetes-sigs.github.io/external-dns/
+  version: 1.24.0

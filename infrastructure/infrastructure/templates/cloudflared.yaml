@@ -19,6 +19,9 @@ spec:
           griffin:
             tunnelId: {{ .Values.cloudflare.tunnelId | quote }}
             domain: {{ .Values.domain.public }}
+          panakal-art-ltd:
+            tunnelId: {{ .Values.cloudflare.panakalArtLtd.tunnelId | quote }}
+            domain: {{ .Values.domain.panakalArtLtd }}
   destination:
     namespace: cloudflare
     server: {{ .Values.destination.server }}

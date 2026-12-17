@@ -1,8 +1,15 @@
 # cloudflared
 
 Runs a [Cloudflare Tunnel][tunnel] connector for each tunnel in `tunnels`, which exposes services
-without opening any ports on the router. There is one tunnel, `griffin`, for the
-`wildfreddy.net` domain.
+without opening any ports on the router.
+
+| Tunnel | Domain | Cloudflare account | Gateway |
+| --- | --- | --- | --- |
+| `griffin` | `wildfreddy.net` | personal | `traefik-cloudflare` |
+| `panakal-art-ltd` | `panakalartltd.com` | Panakal Art Ltd | `traefik-cloudflare-panakal-art-ltd` |
+
+Both tunnels are named `griffin` in their Cloudflare account. The rest of this README uses
+the `griffin` tunnel as the example.
 Cloudflare terminates TLS using its free Universal SSL certificate, which covers
 `wildfreddy.net` and `*.wildfreddy.net`, so services must use single level
 subdomains such as `argocd-github-webhook.wildfreddy.net`.
@@ -61,6 +68,8 @@ client → Cloudflare edge (TLS) → tunnel → cloudflared
    with its `tunnelId` and `domain`.
 4. Add a Gateway for the tunnel to `cloudflare.gateways` in [traefik.yaml](../infrastructure/templates/traefik.yaml),
    with `target` set to `<tunnel UUID>.cfargotunnel.com`.
+5. Add an [external-dns](../external-dns/README.md) instance for the Gateway.
+   A domain in another Cloudflare account needs its own API token.
 
 ## Verification
 

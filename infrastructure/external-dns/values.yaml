@@ -1,5 +1,5 @@
 # https://github.com/kubernetes-sigs/external-dns/blob/master/charts/external-dns/values.yaml
-# Both instances manage the same zone with the same API token. Each one only
+# The tunnel and relay instances manage the same zone with the same API token. Each one only
 # changes records with a TXT ownership record matching its txtOwnerId.
 
 # Routes attached to the traefik-cloudflare Gateway: proxied CNAME to the tunnel
@@ -52,6 +52,33 @@ relay:
   extraArgs:
     gateway-name: traefik-external
     # Not proxied (the default), traffic goes directly to the relay VPS
+    # override from ArgoCD App: required because the API token is limited to specific zones
+    zone-id-filter: null
+  serviceMonitor:
+    enabled: true
+
+# Routes attached to the traefik-cloudflare-panakal-art-ltd Gateway: proxied CNAME to the
+# panakal-art-ltd tunnel. The zone is in another Cloudflare account, so it has its own API token.
+tunnel-panakal-art-ltd:
+  provider:
+    name: cloudflare
+  env:
+    - name: CF_API_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: cloudflare-api-token-panakal-art-ltd
+          key: token
+  sources:
+    - gateway-httproute
+  gatewayNamespace: traefik
+  policy: sync
+  # included in TXT records to track owning instance
+  txtOwnerId: griffin
+  # override from ArgoCD App
+  domainFilters: []
+  extraArgs:
+    gateway-name: traefik-cloudflare-panakal-art-ltd
+    cloudflare-proxied: true
     # override from ArgoCD App: required because the API token is limited to specific zones
     zone-id-filter: null
   serviceMonitor:

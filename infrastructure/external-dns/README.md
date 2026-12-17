@@ -9,6 +9,11 @@ Gateway a route is attached to decides whether its record is proxied.
 | --- | --- | --- | --- |
 | `tunnel` | `traefik-cloudflare` | `CNAME` to `<tunnel UUID>.cfargotunnel.com`, see [cloudflared](../cloudflared/README.md) | yes |
 | `relay` | `traefik-external` | `CNAME` to `relay.wildfreddy.net` | no |
+| `tunnel-panakal-art-ltd` | `traefik-cloudflare-panakal-art-ltd` | `CNAME` to the `panakal-art-ltd` tunnel | yes |
+
+`tunnel-panakal-art-ltd` manages `panakalartltd.com`, which is in another Cloudflare account,
+so it uses its own account API token, `cloudflare-api-token-panakal-art-ltd`, created by
+[create-sealed-secret-cloudflare-api-token-panakal-art-ltd.sh](./create-sealed-secret-cloudflare-api-token-panakal-art-ltd.sh).
 
 * Only manages records under `domainFilters` in the zones in `zone-id-filter`, so routes with
   other hostnames are ignored.
@@ -37,6 +42,7 @@ Check the records that were created:
 ```sh
 kubectl -n cloudflare logs deployment/external-dns-tunnel
 kubectl -n cloudflare logs deployment/external-dns-relay
+kubectl -n cloudflare logs deployment/external-dns-tunnel-panakal-art-ltd
 ```
 
 [external-dns]: https://github.com/kubernetes-sigs/external-dns

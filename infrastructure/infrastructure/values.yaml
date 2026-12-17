@@ -17,6 +17,8 @@ domain:
     external: playwhen.fivebytestudios.com
   # Cloudflare zone, either proxied through the tunnel or through the relay VPS, see infrastructure/external-dns
   public: wildfreddy.net
+  # Panakal Art Ltd zone, in its own Cloudflare account and proxied through its own tunnel
+  panakalArtLtd: panakalartltd.com
 # See infrastructure/cloudflared/README.md
 cloudflare:
   tunnelId: "cdfd8bf3-134b-4af8-ba10-df7b22fdeab2"
@@ -25,6 +27,10 @@ cloudflare:
   zoneId: "41b58f5b35a4160ba5eab109374a574c"
   # fivebytestudios.com zone, containing domain.playwhen.external
   playwhenZoneId: "fdfa38f21e461e1e891a1cd056e1ed6f"
+  # Tunnel and zone in the Panakal Art Ltd Cloudflare account, for domain.panakalArtLtd
+  panakalArtLtd:
+    tunnelId: "b3506b80-2a6f-4765-abd3-32fc1a3dd9fb"
+    zoneId: "7ea0f9cc5acd873934112879bc4a9947"
 ipAddress:
   router: "192.168.8.1"
   kubernetes: "192.168.8.8"
