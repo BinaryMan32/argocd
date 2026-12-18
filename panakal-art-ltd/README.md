@@ -31,7 +31,12 @@ The Panakal Art Ltd tunnel is part of the infrastructure project, see
    repository contents, and seals its credentials as ArgoCD repository credential template
    `panakal-art-ltd-github-app`. This lets ArgoCD read every repository the app is installed on,
    including the Helm chart in each application's repository.
-3. Commit the sealed secret, then run in this directory:
+3. Run [create-sealed-secret-charts-read.sh](./panakal-art-ltd/create-sealed-secret-charts-read.sh).
+   It seals the credentials ArgoCD uses to read released Helm charts in the private OCI repository
+   `ghcr.io/panakal-art-ltd/charts`, as repository `panakal-art-ltd-charts-read`. Prod deploys
+   the shopify-app chart from there. Use the token of the bot user that the cluster's `ghcr-read`
+   image pull secret uses, see "Image Pull Secret" in the [panakal-art-ltd/argocd][argocd-repo] README.
+4. Commit the sealed secrets, then run in this directory:
 
    ```sh
    kubectl apply -f project-app.yaml

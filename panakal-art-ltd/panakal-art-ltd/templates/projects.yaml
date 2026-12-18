@@ -11,9 +11,10 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
 spec:
   description: Panakal Art Ltd {{ $environment | title }}
-  # The argocd repository and the Helm charts in each application's repository
+  # The argocd repository, the Helm charts in each application's repository, and released charts
   sourceRepos:
   - {{ $.Values.source.repoGroup }}/*
+  - {{ $.Values.source.charts }}
   # Applications and ApplicationSets in the environment's namespace may use this project
   sourceNamespaces:
   - {{ $name }}
