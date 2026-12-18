@@ -100,6 +100,8 @@ Add a webhook with the following settings:
 For each of the following repositories:
 
 * [argocd](https://github.com/BinaryMan32/argocd/settings/hooks)
+* [panakal-art-ltd/argocd](https://github.com/panakal-art-ltd/argocd/settings/hooks)
+* [panakal-art-ltd/shopify-app-chart](https://github.com/panakal-art-ltd/shopify-app-chart/settings/hooks)
 
 Add a webhook with the following settings:
 
