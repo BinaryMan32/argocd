@@ -12,5 +12,5 @@ labels:
 images:
   - name: generic-device-plugin
     newName: docker.io/squat/generic-device-plugin
-    newTag: 0.2.0
+    newTag: 0.3.0
 buildMetadata: [managedByLabel]
