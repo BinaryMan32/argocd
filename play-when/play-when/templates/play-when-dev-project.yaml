@@ -21,9 +21,10 @@ spec:
     server: {{ .Values.destination.server }}
   roles:
   - name: ops
-    description: Read-only access plus sync
+    description: Read-only access plus sync and triggering cron jobs
     policies:
     - p, proj:play-when-dev:ops, applications, get, play-when-dev/*, allow
     - p, proj:play-when-dev:ops, applications, sync, play-when-dev/*, allow
+    - p, proj:play-when-dev:ops, applications, action/batch/CronJob/create-job, play-when-dev/*, allow
     - p, proj:play-when-dev:ops, applicationsets, get, play-when-dev/*, allow
     - p, proj:play-when-dev:ops, logs, get, play-when-dev/*, allow
