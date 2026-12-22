@@ -1,4 +1,5 @@
 #!/usr/bin/bash
+# Set KUBESEAL_ARGS to pass extra arguments to kubeseal, e.g. KUBESEAL_ARGS="--context griffin"
 script_dir=$(dirname $(realpath $0))
 
 # https://github.com/lldap/lldap/blob/main/generate_secrets.sh
@@ -16,8 +17,15 @@ create_webhook_sealed_secret() {
         --from-literal=$key="$(print_random)" \
         --output=yaml |
     kubectl label --filename=- --local --output=yaml app.kubernetes.io/part-of=argocd |
-    kubeseal --format=yaml --sealed-secret-file=$script_dir/$name-secret.yaml
+    kubeseal ${KUBESEAL_ARGS:-} --format=yaml --sealed-secret-file=$script_dir/$name-secret.yaml
 }
 
-create_webhook_sealed_secret gitlab-webhook secret
-create_webhook_sealed_secret github-webhook secret
+# Creates all secrets, or only the ones given as arguments.
+# Replacing gitlab-webhook or github-webhook also requires updating the webhooks which use it.
+names=("$@")
+if [ ${#names[@]} -eq 0 ]; then
+    names=(gitlab-webhook github-webhook)
+fi
+for name in "${names[@]}"; do
+    create_webhook_sealed_secret "$name" secret
+done
