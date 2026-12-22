@@ -2,3 +2,8 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: play-when-dev
+  labels:
+    # https://kubernetes.io/docs/concepts/security/pod-security-standards/
+    # Blocks pods which could take over the node, such as privileged pods and hostPath volumes
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/warn: restricted
