@@ -18,11 +18,12 @@ spec:
     server: {{ .Values.destination.server }}
   roles:
   - name: ops
-    description: Read-only access plus sync, triggering cron jobs, and restarting deployments
+    description: Read-only access plus sync, triggering cron jobs, restarting deployments, and deleting jobs
     policies:
     - p, proj:play-when-stage:ops, applications, get, play-when-stage/*, allow
     - p, proj:play-when-stage:ops, applications, sync, play-when-stage/*, allow
     - p, proj:play-when-stage:ops, applications, action/batch/CronJob/create-job, play-when-stage/*, allow
     - p, proj:play-when-stage:ops, applications, action/apps/Deployment/restart, play-when-stage/*, allow
+    - p, proj:play-when-stage:ops, applications, delete/batch/Job/play-when-stage/*, play-when-stage/*, allow
     - p, proj:play-when-stage:ops, applicationsets, get, play-when-stage/*, allow
     - p, proj:play-when-stage:ops, logs, get, play-when-stage/*, allow
