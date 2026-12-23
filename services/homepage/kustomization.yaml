@@ -38,5 +38,5 @@ labels:
 images:
   - name: homepage
     newName: ghcr.io/gethomepage/homepage
-    newTag: v2.10.0
+    newTag: v2.11.0
 buildMetadata: [managedByLabel]
