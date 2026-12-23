@@ -14,5 +14,5 @@ labels:
 images:
   - name: prowlarr
     newName: linuxserver/prowlarr
-    newTag: 3.1.0.5799-ls173
+    newTag: 3.2.1.5871-ls174
 buildMetadata: [managedByLabel]
