@@ -17,7 +17,7 @@ labels:
 images:
   - name: navidrome
     newName: deluan/navidrome
-    newTag: 0.65.0
+    newTag: 0.66.0
 configMapGenerator:
   - name: navidrome-config
     files:
