@@ -23,10 +23,11 @@ spec:
     server: {{ $.Values.destination.server }}
   roles:
   - name: ops
-    description: Read-only access plus sync
+    description: Read-only access plus sync and restarting deployments
     policies:
     - p, proj:{{ $name }}:ops, applications, get, {{ $name }}/*, allow
     - p, proj:{{ $name }}:ops, applications, sync, {{ $name }}/*, allow
+    - p, proj:{{ $name }}:ops, applications, action/apps/Deployment/restart, {{ $name }}/*, allow
     - p, proj:{{ $name }}:ops, applicationsets, get, {{ $name }}/*, allow
     - p, proj:{{ $name }}:ops, logs, get, {{ $name }}/*, allow
 {{- end }}

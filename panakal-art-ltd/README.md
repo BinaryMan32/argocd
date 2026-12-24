@@ -48,6 +48,6 @@ The Panakal Art Ltd tunnel is part of the infrastructure project, see
 ## Access
 
 Members of LLDAP group `argocd-panakal-art-ltd-ops` get the `ops` role of both projects:
-read access plus sync, see [argocd-rbac-cm.yaml](../infrastructure/argocd/argocd-rbac-cm.yaml).
+read access plus sync and restarting deployments, see [argocd-rbac-cm.yaml](../infrastructure/argocd/argocd-rbac-cm.yaml).
 
 [argocd-repo]: https://github.com/panakal-art-ltd/argocd
