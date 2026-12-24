@@ -1,0 +1,14 @@
+{{- range .Values.networkPolicy.environments }}
+---
+# Blocks all connections, except the ones allowed by each application's own NetworkPolicy
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: panakal-art-ltd-{{ . }}
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+{{- end }}

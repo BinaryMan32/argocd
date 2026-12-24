@@ -20,6 +20,9 @@ Both namespaces share the listener, so nothing stops a stage route from using a 
 external-dns leaves records it didn't create alone, such as the store's records and the
 `restock-transfers-dev` dev tunnel record.
 
+`NetworkPolicy` `default-deny` blocks all connections to and from every pod in the namespace, including DNS.
+Each application's Helm chart needs its own `NetworkPolicy` to allow the connections it uses.
+
 ## Setup
 
 The Panakal Art Ltd tunnel is part of the infrastructure project, see
