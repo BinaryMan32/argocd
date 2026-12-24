@@ -14,7 +14,3 @@ source:
 environments:
   - stage
   - prod
-networkPolicy:
-  # Environments which block connections by default. Applications need their own policy first.
-  environments:
-    - stage

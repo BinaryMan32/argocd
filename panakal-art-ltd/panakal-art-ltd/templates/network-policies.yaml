@@ -1,4 +1,4 @@
-{{- range .Values.networkPolicy.environments }}
+{{- range .Values.environments }}
 ---
 # Blocks all connections, except the ones allowed by each application's own NetworkPolicy
 apiVersion: networking.k8s.io/v1
