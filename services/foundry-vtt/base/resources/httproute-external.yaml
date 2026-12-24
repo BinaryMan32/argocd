@@ -10,13 +10,22 @@ spec:
   hostnames: []
   # Foundry ignores the case of paths and a trailing slash, so match them the same way
   rules:
+    # Local only: admin login, and pages which need it. /setup also accepts the admin password.
     - matches:
-        # Admin login
-        - method: POST
-          path:
+        - path:
             type: RegularExpression
-            value: (?i)^/auth/?$
-        # Player login
+            value: (?i)^/(auth|create|license|setup|update)/?$
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: foundry-vtt-admin-local
+      backendRefs:
+      - name: foundry-vtt
+        port: 80
+    # External, with a rate limit: player login
+    - matches:
         - method: POST
           path:
             type: RegularExpression
@@ -30,6 +39,7 @@ spec:
       backendRefs:
       - name: foundry-vtt
         port: 80
+    # External, without a rate limit: everything else
     - backendRefs:
       - name: foundry-vtt
         port: 80

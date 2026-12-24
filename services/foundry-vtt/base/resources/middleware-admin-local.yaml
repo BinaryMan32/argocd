@@ -1,0 +1,9 @@
+# Only allow clients at home or on the VPN. Connections through the relay VPS have a public client IP.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: foundry-vtt-admin-local
+spec:
+  ipAllowList:
+    sourceRange:
+      - 192.168.0.0/16

@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - ./resources/deployment.yaml
   - ./resources/httproute-external.yaml
+  - ./resources/middleware-admin-local.yaml
   - ./resources/middleware-auth-ratelimit.yaml
   - ./resources/network-policy.yaml
   - ./resources/pvc-data.yaml
