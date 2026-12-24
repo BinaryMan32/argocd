@@ -35,6 +35,9 @@ spec:
               value: "true"
             - name: FOUNDRY_MINIFY_STATIC_FILES
               value: "true"
+            # Foundry only accepts websockets from https://<FOUNDRY_HOSTNAME>:<FOUNDRY_PROXY_PORT>
+            - name: FOUNDRY_PROXY_PORT
+              value: "443"
             - name: FOUNDRY_PROXY_SSL
               value: "true"
             - name: FOUNDRY_TELEMETRY
