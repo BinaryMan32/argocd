@@ -9,7 +9,8 @@ source:
   # Private repository with an ApplicationSet for each environment
   repoURL: https://github.com/panakal-art-ltd/argocd.git
   targetRevision: main
-# Routes in environments other than prod must use hostnames ending with -<environment>.<domain>
+# Routes must use hostnames ending with -<environment>.<domain>. In prod they must end with
+# .<domain>, without the -<environment> of another environment.
 domain: panakalartltd.com
 # Each gets a namespace and AppProject named panakal-art-ltd-<environment>, and an
 # Application deploying environments/<environment> from source.repoURL

@@ -2,11 +2,10 @@
 All environments share a wildcard Gateway listener, so a route could use any hostname in the
 domain. When routes use the same hostname and match, the oldest one receives the requests.
 */ -}}
-{{- range $environment := without .Values.environments "prod" }}
+{{- range $environment := .Values.environments }}
 {{- $namespace := printf "panakal-art-ltd-%s" $environment }}
-{{- $suffix := printf "-%s.%s" $environment $.Values.domain }}
 ---
-# Stops {{ $environment }} from receiving requests for prod hostnames
+# Stops {{ $environment }} from receiving requests for hostnames of other environments
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
@@ -26,8 +25,19 @@ spec:
     # A route without hostnames matches every hostname of the listener
     - expression: "has(object.spec.hostnames) && size(object.spec.hostnames) > 0"
       message: "Routes in {{ $namespace }} must set hostnames"
+{{- if eq $environment "prod" }}
+    - expression: "!has(object.spec.hostnames) || object.spec.hostnames.all(h, h.endsWith('.{{ $.Values.domain }}'))"
+      message: "Hostnames of routes in {{ $namespace }} must end with .{{ $.Values.domain }}"
+{{- range without $.Values.environments "prod" }}
+{{- $suffix := printf "-%s.%s" . $.Values.domain }}
+    - expression: "!has(object.spec.hostnames) || !object.spec.hostnames.exists(h, h.endsWith('{{ $suffix }}'))"
+      message: "Hostnames of routes in {{ $namespace }} must not end with {{ $suffix }}"
+{{- end }}
+{{- else }}
+{{- $suffix := printf "-%s.%s" $environment $.Values.domain }}
     - expression: "!has(object.spec.hostnames) || object.spec.hostnames.all(h, h.endsWith('{{ $suffix }}'))"
       message: "Hostnames of routes in {{ $namespace }} must end with {{ $suffix }}"
+{{- end }}
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
