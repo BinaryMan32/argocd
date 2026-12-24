@@ -16,7 +16,7 @@ Cloudflare's free certificate only covers one subdomain level, so use:
 | stage | `<app>-stage.panakalartltd.com` |
 | prod | `<app>.panakalartltd.com` |
 
-Both namespaces share the listener, so nothing stops a stage route from using a prod hostname.
+Both namespaces share the listener, so a `ValidatingAdmissionPolicy` rejects stage routes with other hostnames.
 external-dns leaves records it didn't create alone, such as the store's records and the
 `restock-transfers-dev` dev tunnel record.
 
