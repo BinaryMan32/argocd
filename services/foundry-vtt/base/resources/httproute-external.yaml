@@ -8,18 +8,19 @@ spec:
       namespace: traefik
   # hostnames set by instance patch
   hostnames: []
+  # Foundry ignores the case of paths and a trailing slash, so match them the same way
   rules:
     - matches:
         # Admin login
         - method: POST
           path:
-            type: Exact
-            value: /auth
+            type: RegularExpression
+            value: (?i)^/auth/?$
         # Player login
         - method: POST
           path:
-            type: Exact
-            value: /join
+            type: RegularExpression
+            value: (?i)^/join/?$
       filters:
         - type: ExtensionRef
           extensionRef:
