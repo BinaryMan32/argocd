@@ -5,6 +5,7 @@ metadata:
 spec:
   instances: 3
   imageName: ghcr.io/cloudnative-pg/postgresql:18.6
+  smartShutdownTimeout: 0
 
   affinity:
     topologyKey: topology.kubernetes.io/zone
