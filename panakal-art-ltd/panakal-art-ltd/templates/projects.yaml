@@ -21,6 +21,35 @@ spec:
   destinations:
   - namespace: {{ $name }}
     server: {{ $.Values.destination.server }}
+  # Other resources are rejected, such as ResourceQuotas and Roles, which could be used to bypass
+  # the limits of the environment, and IngressRoutes, which could use any hostname.
+  namespaceResourceWhitelist:
+  # Deployed by the environment, or its applications
+  - group: apps
+    kind: Deployment
+  - group: argoproj.io
+    kind: ApplicationSet
+  - group: bitnami.com
+    kind: SealedSecret
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+  - group: networking.k8s.io
+    kind: NetworkPolicy
+  - group: ""
+    kind: Service
+  # Created from the resources above, only shown in ArgoCD if they are listed here
+  - group: apps
+    kind: ReplicaSet
+  - group: argoproj.io
+    kind: Application
+  - group: discovery.k8s.io
+    kind: EndpointSlice
+  - group: ""
+    kind: Endpoints
+  - group: ""
+    kind: Pod
+  - group: ""
+    kind: Secret
   roles:
   - name: ops
     description: Read-only access plus sync and restarting deployments
