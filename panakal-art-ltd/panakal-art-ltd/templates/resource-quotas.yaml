@@ -1,0 +1,15 @@
+{{- range .Values.environments }}
+---
+# Prevents each environment from using up the cluster's memory and storage.
+# Pods are rejected if any of their containers don't have a memory limit.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: panakal-art-ltd-{{ . }}
+  namespace: panakal-art-ltd-{{ . }}
+spec:
+  hard:
+    limits.memory: 4Gi
+    pods: "8"
+    requests.storage: 4Gi
+{{- end }}
