@@ -2,3 +2,8 @@ destination:
   server: https://kubernetes.default.svc
 source:
   repoGroup: https://gitlab.com/play-when
+# Each has a namespace named play-when-<environment>
+environments:
+  - dev
+  - stage
+  - prod
