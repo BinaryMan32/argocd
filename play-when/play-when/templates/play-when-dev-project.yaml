@@ -19,6 +19,59 @@ spec:
   destinations:
   - namespace: play-when-dev
     server: {{ .Values.destination.server }}
+  # Other resources are rejected, such as ResourceQuotas and Roles, which could be used to bypass
+  # the limits of the environment, and IngressRoutes, which could use any hostname.
+  namespaceResourceWhitelist:
+  # Deployed by the environment, or its applications
+  - group: apps
+    kind: Deployment
+  - group: argoproj.io
+    kind: ApplicationSet
+  - group: barmancloud.cnpg.io
+    kind: ObjectStore
+  - group: batch
+    kind: CronJob
+  - group: bitnami.com
+    kind: SealedSecret
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+  - group: monitoring.coreos.com
+    kind: PodMonitor
+  - group: networking.k8s.io
+    kind: NetworkPolicy
+  - group: postgresql.cnpg.io
+    kind: Cluster
+  - group: postgresql.cnpg.io
+    kind: ScheduledBackup
+  - group: traefik.io
+    kind: Middleware
+  - group: ""
+    kind: ConfigMap
+  - group: ""
+    kind: Secret
+  - group: ""
+    kind: Service
+  - group: ""
+    kind: ServiceAccount
+  # Created from the resources above, only shown in ArgoCD if they are listed here
+  - group: apps
+    kind: ReplicaSet
+  - group: argoproj.io
+    kind: Application
+  - group: batch
+    kind: Job
+  - group: discovery.k8s.io
+    kind: EndpointSlice
+  - group: policy
+    kind: PodDisruptionBudget
+  - group: postgresql.cnpg.io
+    kind: Backup
+  - group: ""
+    kind: Endpoints
+  - group: ""
+    kind: PersistentVolumeClaim
+  - group: ""
+    kind: Pod
   roles:
   - name: ops
     description: Read-only access plus sync, triggering cron jobs, restarting deployments, and deleting jobs
