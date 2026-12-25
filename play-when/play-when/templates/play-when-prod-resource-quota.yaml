@@ -1,0 +1,13 @@
+# Prevents prod from using up the cluster's memory and storage. Leaves enough room to run the old
+# and new databases together during a major postgres upgrade, while updating the applications.
+# Pods are rejected if any of their containers don't have a memory limit.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: play-when-prod
+  namespace: play-when-prod
+spec:
+  hard:
+    limits.memory: 12Gi
+    pods: "40"
+    requests.storage: 32Gi

@@ -1,0 +1,13 @@
+# Prevents dev from using up the cluster's memory and storage. Leaves enough room to run the old
+# and new databases together during a major postgres upgrade, while updating the applications.
+# Pods are rejected if any of their containers don't have a memory limit.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: play-when-dev
+  namespace: play-when-dev
+spec:
+  hard:
+    limits.memory: 10Gi
+    pods: "30"
+    requests.storage: 16Gi
