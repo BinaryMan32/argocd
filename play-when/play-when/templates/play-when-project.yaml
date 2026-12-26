@@ -13,6 +13,47 @@ spec:
   destinations:
   - namespace: play-when-gitlab
     server: {{ .Values.destination.server }}
+  namespaceResourceWhitelist:
+  # Deployed by play-when-gitlab-chart
+  - group: apps
+    kind: Deployment
+  - group: apps
+    kind: StatefulSet
+  - group: cert-manager.io
+    kind: Certificate
+  - group: cert-manager.io
+    kind: Issuer
+  - group: monitoring.coreos.com
+    kind: ServiceMonitor
+  - group: networking.k8s.io
+    kind: NetworkPolicy
+  - group: rbac.authorization.k8s.io
+    kind: Role
+  - group: rbac.authorization.k8s.io
+    kind: RoleBinding
+  - group: ""
+    kind: ConfigMap
+  - group: ""
+    kind: PersistentVolumeClaim
+  - group: ""
+    kind: Service
+  - group: ""
+    kind: ServiceAccount
+  # Created from the resources above, only shown in ArgoCD if they are listed here
+  - group: apps
+    kind: ControllerRevision
+  - group: apps
+    kind: ReplicaSet
+  - group: cert-manager.io
+    kind: CertificateRequest
+  - group: discovery.k8s.io
+    kind: EndpointSlice
+  - group: ""
+    kind: Endpoints
+  - group: ""
+    kind: Pod
+  - group: ""
+    kind: Secret
   roles:
   - name: ops
     description: Read-only access plus sync
