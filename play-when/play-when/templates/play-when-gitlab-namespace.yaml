@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: play-when-gitlab
+  labels:
+    # https://kubernetes.io/docs/concepts/security/pod-security-standards/
+    # Blocks pods which could take over the node, such as privileged pods and hostPath volumes.
+    # CI jobs run as root in their containers, which restricted doesn't allow.
+    pod-security.kubernetes.io/enforce: baseline
