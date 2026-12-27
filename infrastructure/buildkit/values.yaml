@@ -10,13 +10,12 @@ clients:
 
 platforms:
   # maxCacheSize must leave room in the cache volume for running builds.
-  # BuildKit reads GB as GiB
   amd64:
     replicas: 1
     cpuRequest: 4
     storageClassName: local-path
     storage: 32Gi
-    maxCacheSize: 30GB
+    maxCacheSize: 30GiB
     tolerations:
       - key: reserved-arch
         operator: Equal
@@ -27,4 +26,4 @@ platforms:
     cpuRequest: 4
     storageClassName: topolvm-ssd-xfs
     storage: 110Gi
-    maxCacheSize: 80GB
+    maxCacheSize: 80GiB
