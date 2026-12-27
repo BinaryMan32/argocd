@@ -9,7 +9,7 @@ clients:
           operator: Exists
 
 platforms:
-  # maxCacheSize must leave room in the cache volume for running builds.
+  # maxUsedSpace must leave room in the cache volume for running builds.
   amd64:
     replicas: 1
     cpuRequest: 4
@@ -22,7 +22,7 @@ platforms:
         effect: NoSchedule
     # Settings for buildkitd.toml
     config:
-      maxCacheSize: 30GiB
+      maxUsedSpace: 30GiB
   arm64:
     replicas: 2
     cpuRequest: 4
@@ -30,4 +30,4 @@ platforms:
     storage: 110Gi
     # Settings for buildkitd.toml
     config:
-      maxCacheSize: 80GiB
+      maxUsedSpace: 80GiB
