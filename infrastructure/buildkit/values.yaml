@@ -9,7 +9,6 @@ clients:
           operator: Exists
 
 platforms:
-  # maxUsedSpace must leave room in the cache volume for running builds.
   amd64:
     replicas: 1
     cpuRequest: 4
@@ -30,4 +29,10 @@ platforms:
     storage: 110Gi
     # Settings for buildkitd.toml
     config:
-      maxUsedSpace: 80GiB
+      # Can be larger than the volume. The kernel is too old for rootless overlayfs,
+      # so BuildKit copies every layer. XFS shares the blocks of the copies, but
+      # BuildKit counts their full size, which was over 6 times the space used by a
+      # play-when-backend build.
+      maxUsedSpace: 300GiB
+      # Clean up earlier if less is shared
+      minFreeSpace: 25GiB

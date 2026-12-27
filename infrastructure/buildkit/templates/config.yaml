@@ -15,14 +15,20 @@ data:
     [worker.oci]
       gc = true
 
-      # when the cache is too big, first remove easily recreated data which
-      # hasn't been used recently
+      # when the cache is too big or the volume is nearly full, first remove
+      # easily recreated data which hasn't been used recently
       [[worker.oci.gcpolicy]]
         maxUsedSpace = {{ $platform.config.maxUsedSpace | quote }}
+        {{- with $platform.config.minFreeSpace }}
+        minFreeSpace = {{ . | quote }}
+        {{- end }}
         keepDuration = "96h"
         filters = [ "type==source.local", "type==exec.cachemount", "type==source.git.checkout"]
       # then remove anything else until it fits
       [[worker.oci.gcpolicy]]
         all = true
         maxUsedSpace = {{ $platform.config.maxUsedSpace | quote }}
+        {{- with $platform.config.minFreeSpace }}
+        minFreeSpace = {{ . | quote }}
+        {{- end }}
   {{- end }}
