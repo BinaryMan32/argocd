@@ -15,15 +15,19 @@ platforms:
     cpuRequest: 4
     storageClassName: local-path
     storage: 32Gi
-    maxCacheSize: 30GiB
     tolerations:
       - key: reserved-arch
         operator: Equal
         value: amd64
         effect: NoSchedule
+    # Settings for buildkitd.toml
+    config:
+      maxCacheSize: 30GiB
   arm64:
     replicas: 2
     cpuRequest: 4
     storageClassName: topolvm-ssd-xfs
     storage: 110Gi
-    maxCacheSize: 80GiB
+    # Settings for buildkitd.toml
+    config:
+      maxCacheSize: 80GiB
