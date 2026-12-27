@@ -13,8 +13,7 @@ platforms:
   # BuildKit reads GB as GiB
   amd64:
     replicas: 1
-    # there is only one amd64 node, which also runs longhorn
-    cpuRequest: 2
+    cpuRequest: 4
     storageClassName: local-path
     storage: 32Gi
     maxCacheSize: 30GB
