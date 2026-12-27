@@ -1,0 +1,8 @@
+# Only used to sign the CA certificate
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: buildkit-selfsigned
+  namespace: cert-manager
+spec:
+  selfSigned: {}

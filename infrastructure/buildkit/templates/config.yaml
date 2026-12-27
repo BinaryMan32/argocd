@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: buildkitd-config
+data:
+  {{- range $arch, $platform := .Values.platforms }}
+  buildkitd-{{ $arch }}.toml: |
+    # config for build history API that stores information about completed build commands
+    [history]
+      # maxAge is the maximum age of history entries to keep, in seconds.
+      maxAge = 345600
+      # maxEntries is the maximum number of history entries to keep.
+      maxEntries = 100
+
+    [worker.oci]
+      gc = true
+
+      # when the cache is too big, first remove easily recreated data which
+      # hasn't been used recently
+      [[worker.oci.gcpolicy]]
+        maxUsedSpace = {{ $platform.maxCacheSize | quote }}
+        keepDuration = "96h"
+        filters = [ "type==source.local", "type==exec.cachemount", "type==source.git.checkout"]
+      # then remove anything else until it fits
+      [[worker.oci.gcpolicy]]
+        all = true
+        maxUsedSpace = {{ $platform.maxCacheSize | quote }}
+  {{- end }}

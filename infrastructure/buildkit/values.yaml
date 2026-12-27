@@ -1,0 +1,31 @@
+image: moby/buildkit:master-rootless
+
+# Pods which can connect to BuildKit. They can run any build and share its cache.
+clients:
+  - namespace: play-when-gitlab
+    podSelector:
+      matchExpressions:
+        - key: job.runner.gitlab.com/pod
+          operator: Exists
+
+platforms:
+  # maxCacheSize must leave room in the cache volume for running builds.
+  # BuildKit reads GB as GiB
+  amd64:
+    replicas: 1
+    # there is only one amd64 node, which also runs longhorn
+    cpuRequest: 2
+    storageClassName: local-path
+    storage: 32Gi
+    maxCacheSize: 30GB
+    tolerations:
+      - key: reserved-arch
+        operator: Equal
+        value: amd64
+        effect: NoSchedule
+  arm64:
+    replicas: 2
+    cpuRequest: 4
+    storageClassName: topolvm-ssd-xfs
+    storage: 110Gi
+    maxCacheSize: 80GB

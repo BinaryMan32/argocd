@@ -1,0 +1,21 @@
+# Certificate authority for connections to BuildKit. It's in the cert-manager
+# namespace, where ClusterIssuers look for secrets.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: buildkit-ca
+  namespace: cert-manager
+spec:
+  secretName: buildkit-ca
+  isCA: true
+  commonName: buildkit-ca
+  # Certificates signed by the CA aren't renewed when it changes, so make it
+  # last 10 years and keep the same key when it's renewed
+  duration: 87600h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Never
+  issuerRef:
+    name: buildkit-selfsigned
+    kind: Issuer

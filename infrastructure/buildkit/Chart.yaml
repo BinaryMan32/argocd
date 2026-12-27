@@ -1,0 +1,4 @@
+apiVersion: v2
+name: buildkit
+description: Builds container images for CI jobs
+version: 1.0.0

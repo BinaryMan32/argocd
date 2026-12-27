@@ -1,0 +1,136 @@
+# based on https://github.com/moby/buildkit/blob/master/examples/kubernetes/statefulset.rootless.yaml
+# customized using https://medium.com/vouchercodes-tech/speeding-up-ci-in-kubernetes-with-docker-and-buildkit-7890bc47c21a
+{{- range $arch, $platform := .Values.platforms }}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: buildkitd-{{ $arch }}
+  labels:
+    app.kubernetes.io/name: buildkitd
+    app.kubernetes.io/component: {{ $arch }}
+  annotations:
+    configmap.reloader.stakater.com/reload: buildkitd-config
+    secret.reloader.stakater.com/reload: buildkitd-tls
+spec:
+  serviceName: buildkitd-{{ $arch }}
+  podManagementPolicy: Parallel
+  replicas: {{ $platform.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: buildkitd
+      app.kubernetes.io/component: {{ $arch }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: buildkitd
+        app.kubernetes.io/component: {{ $arch }}
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/arch: {{ $arch }}
+      {{- with $platform.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      # try to keep replicas in different node availability zones
+      topologySpreadConstraints:
+        - labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: buildkitd
+              app.kubernetes.io/component: {{ $arch }}
+          topologyKey: topology.kubernetes.io/zone
+          maxSkew: 1
+          whenUnsatisfiable: ScheduleAnyway
+      securityContext:
+        # builds fail or get the wrong file ownership if the cache volume's
+        # group isn't the one buildkit runs as
+        fsGroup: 1000
+        # don't change permissions of files which are already in the cache
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+        - name: buildkitd
+          image: {{ $.Values.image }}
+          args:
+            - --oci-worker-no-process-sandbox
+            - --addr
+            - unix:///run/user/1000/buildkit/buildkitd.sock
+            - --addr
+            - tcp://0.0.0.0:1234
+            - --tlscacert
+            - /certs/ca.crt
+            - --tlscert
+            - /certs/tls.crt
+            - --tlskey
+            - /certs/tls.key
+          readinessProbe:
+            exec:
+              command:
+                - buildctl
+                - debug
+                - workers
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          livenessProbe:
+            exec:
+              command:
+                - buildctl
+                - debug
+                - workers
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          securityContext:
+            # rootless buildkit creates user namespaces and mounts for each
+            # build step, which the default profiles block
+            seccompProfile:
+              type: Unconfined
+            appArmorProfile:
+              type: Unconfined
+            # To change UID/GID, you need to rebuild the image
+            runAsUser: 1000
+            runAsGroup: 1000
+          ports:
+            - name: buildkit
+              containerPort: 1234
+          volumeMounts:
+            - name: config
+              readOnly: true
+              mountPath: /home/user/.config/buildkit/buildkitd.toml
+              subPath: buildkitd.toml
+            - name: certs
+              readOnly: true
+              mountPath: /certs
+            - name: cache
+              mountPath: /home/user/.local/share/buildkit
+          resources:
+            requests:
+              cpu: {{ $platform.cpuRequest }}
+              memory: 4Gi
+            limits:
+              cpu: 7
+              memory: 8Gi
+      volumes:
+        - name: config
+          configMap:
+            name: buildkitd-config
+            items:
+              - key: buildkitd-{{ $arch }}.toml
+                path: buildkitd.toml
+        - name: certs
+          secret:
+            secretName: buildkitd-tls
+  volumeClaimTemplates:
+    - metadata:
+        name: cache
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: {{ $platform.storageClassName }}
+        resources:
+          requests:
+            storage: {{ $platform.storage }}
+  # since the volume is a cache, clean up on delete
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Delete
+    whenScaled: Delete
+{{- end }}

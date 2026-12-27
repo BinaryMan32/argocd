@@ -1,0 +1,10 @@
+# Signs the certificates of BuildKit and its clients. BuildKit accepts any client
+# certificate it signs, so cluster-issuer-policy.yaml limits who can use it.
+# A ClusterIssuer is needed since clients are in other namespaces.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: buildkit
+spec:
+  ca:
+    secretName: buildkit-ca

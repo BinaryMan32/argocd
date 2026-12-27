@@ -1,0 +1,21 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: buildkitd-tls
+spec:
+  secretName: buildkitd-tls
+  issuerRef:
+    name: buildkit
+    kind: ClusterIssuer
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  usages:
+    - digital signature
+    - server auth
+  dnsNames:
+    {{- range $arch, $platform := .Values.platforms }}
+    - buildkitd-{{ $arch }}.{{ $.Release.Namespace }}
+    - buildkitd-{{ $arch }}.{{ $.Release.Namespace }}.svc
+    - buildkitd-{{ $arch }}.{{ $.Release.Namespace }}.svc.cluster.local
+    {{- end }}

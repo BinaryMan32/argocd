@@ -1,0 +1,41 @@
+{{- $clients := list }}
+{{- range .Values.clients }}
+{{- $clients = append $clients .namespace }}
+{{- end }}
+{{- $clients = $clients | uniq }}
+# BuildKit accepts any client certificate signed by its ClusterIssuer, so only
+# allow namespaces which use BuildKit to request one.
+# CertificateRequests are included since they can be created without a Certificate.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: buildkit-certificate-issuer
+  annotations:
+    # create before the ClusterIssuer
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["cert-manager.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["certificates", "certificaterequests"]
+  matchConditions:
+    - name: uses-buildkit-issuer
+      expression: >-
+        object.spec.issuerRef.name == 'buildkit' &&
+        has(object.spec.issuerRef.kind) &&
+        object.spec.issuerRef.kind == 'ClusterIssuer'
+  validations:
+    - expression: "object.metadata.namespace in {{ prepend $clients .Release.Namespace | toJson | replace "\"" "'" }}"
+      message: "This namespace is not allowed to use the buildkit ClusterIssuer"
+    - expression: "!has(object.spec.isCA) || !object.spec.isCA"
+      message: "The buildkit ClusterIssuer can't be used for CA certificates"
+    # Stops clients from using their certificate to impersonate BuildKit
+    - expression: >-
+        object.metadata.namespace == '{{ .Release.Namespace }}' ||
+        (has(object.spec.usages) &&
+        'client auth' in object.spec.usages &&
+        object.spec.usages.all(u, u in ['client auth', 'digital signature']))
+      message: "Usages must be 'client auth' and optionally 'digital signature'"
