@@ -16,5 +16,5 @@ labels:
 images:
   - name: radarr
     newName: linuxserver/radarr
-    newTag: 7.1.2.11103-ls332
+    newTag: 7.1.2.11103-ls333
 buildMetadata: [managedByLabel]
