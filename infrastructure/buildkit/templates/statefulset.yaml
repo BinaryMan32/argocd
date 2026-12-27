@@ -42,6 +42,8 @@ spec:
           topologyKey: topology.kubernetes.io/zone
           maxSkew: 1
           whenUnsatisfiable: ScheduleAnyway
+      # buildkitd finishes running builds before it exits
+      terminationGracePeriodSeconds: 1800
       securityContext:
         # builds fail or get the wrong file ownership if the cache volume's
         # group isn't the one buildkit runs as
