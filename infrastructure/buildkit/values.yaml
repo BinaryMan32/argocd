@@ -1,4 +1,4 @@
-image: moby/buildkit:master-rootless
+image: moby/buildkit:v0.35.2-rootless
 
 # Pods which can connect to BuildKit. They can run any build and share its cache.
 clients:
