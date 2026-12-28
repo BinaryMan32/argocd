@@ -13,6 +13,7 @@ resources:
   - resources/sealed-secret-authelia.yaml
   - resources/sealed-secret-crypto.yaml
   - resources/sealed-secret-seaweedfs-s3-user-lldap-cnpg.yaml
+  - resources/sealed-secret-user-details.yaml
   - resources/service.yaml
 labels:
   - includeTemplates: true
@@ -26,7 +27,7 @@ images:
 configMapGenerator:
   - name: bootstrap
     files:
-      - bootstrap/add-user-passwords.sh
+      - bootstrap/add-user-details.sh
       - bootstrap/users.json
       - bootstrap/groups.json
     options:

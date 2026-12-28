@@ -8,10 +8,6 @@
 }
 {
   "id": "fred",
-  "email": "fettinge@gmail.com",
-  "displayName": "Fred Fettinger",
-  "firstName": "Fred",
-  "lastName": "Fettinger",
   "groups": [
     "alertmanager",
     "argocd-default-ops",
@@ -38,10 +34,6 @@
 }
 {
   "id": "gjohnson",
-  "email": "gjohnsonjan2002@gmail.com",
-  "displayName": "Gabe Johnson",
-  "firstName": "Gabe",
-  "lastName": "Johnson",
   "groups": [
     "argocd-play-when-ops",
     "grafana-viewers",
@@ -52,10 +44,6 @@
 }
 {
   "id": "jswantek",
-  "email": "joseph.swantek@gmail.com",
-  "displayName": "Joe Swantek",
-  "firstName": "Joe",
-  "lastName": "Swantek",
   "groups": [
     "argocd-infrastructure-ops",
     "argocd-media-ops",
@@ -71,10 +59,6 @@
 }
 {
   "id": "jsuttles",
-  "email": "jared.suttles@gmail.com",
-  "displayName": "Jared Suttles",
-  "firstName": "Jared",
-  "lastName": "Suttles",
   "groups": [
     "argocd-infrastructure-ops",
     "argocd-media-ops",

@@ -23,9 +23,9 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       initContainers:
-        - name: add-user-passwords
+        - name: add-user-details
           image: lldap
-          command: [/bin/sh, /scripts/add-user-passwords.sh, /users/raw/users.json, /secret/authelia/user_pass, /users/modified/users.json]
+          command: [/bin/sh, /scripts/add-user-details.sh, /users/raw/users.json, /secret/user-details, /secret/authelia/user_pass, /users/modified/users.json]
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -40,6 +40,9 @@ spec:
               readOnly: true
             - name: bootstrap-users
               mountPath: /users/modified
+            - name: secret-user-details
+              mountPath: /secret/user-details
+              readOnly: true
             - name: secret-authelia
               mountPath: /secret/authelia
               readOnly: true
@@ -85,8 +88,8 @@ spec:
           configMap:
             name: bootstrap
             items:
-              - key: add-user-passwords.sh
-                path: add-user-passwords.sh
+              - key: add-user-details.sh
+                path: add-user-details.sh
         - name: bootstrap-groups
           configMap:
             name: bootstrap
@@ -104,6 +107,9 @@ spec:
         - name: secret-admin
           secret:
             secretName: lldap-admin
+        - name: secret-user-details
+          secret:
+            secretName: lldap-user-details
         - name: secret-authelia
           secret:
             secretName: lldap-authelia
