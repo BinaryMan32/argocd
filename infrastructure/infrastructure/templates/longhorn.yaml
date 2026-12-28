@@ -43,6 +43,35 @@ spec:
                 middlewares:
                   - name: authelia-forwardauth
                     namespace: auth
+          - apiVersion: networking.k8s.io/v1
+            kind: NetworkPolicy
+            metadata:
+              name: longhorn-ui
+            spec:
+              podSelector:
+                matchLabels:
+                  app: longhorn-ui
+              policyTypes:
+                - Ingress
+              ingress:
+                - from:
+                    - namespaceSelector:
+                        matchLabels:
+                          kubernetes.io/metadata.name: traefik
+                      podSelector:
+                        matchLabels:
+                          app.kubernetes.io/name: traefik
+                          app.kubernetes.io/instance: traefik
+                    - namespaceSelector:
+                        matchLabels:
+                          kubernetes.io/metadata.name: homepage
+                      podSelector:
+                        matchLabels:
+                          app.kubernetes.io/name: homepage
+                          app.kubernetes.io/instance: homepage
+                  ports:
+                    - port: http
+                      protocol: TCP
         longhornUI:
           replicas: 1
         persistence:
