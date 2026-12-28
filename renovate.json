@@ -12,12 +12,17 @@
   "automergeSchedule": ["* 8-23 * * *"],
   "packageRules": [
     {
-      "description": "automatically merge all patch updates",
+      "description": [
+        "automatically merge all patch updates",
+        "wait a day in case a bad release is pulled, unless the release time is unknown"
+      ],
       "matchUpdateTypes": [
         "patch"
       ],
       "matchCurrentVersion": "!/^0/",
-      "automerge": true
+      "automerge": true,
+      "minimumReleaseAge": "1 day",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
       "description": "create one PR per postgres/CNPG cluster",
