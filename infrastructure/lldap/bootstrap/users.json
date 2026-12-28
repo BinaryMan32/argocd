@@ -38,8 +38,7 @@
     "argocd-play-when-ops",
     "grafana-viewers",
     "play-when-ops",
-    "prometheus",
-    "seaweedfs-admin"
+    "prometheus"
   ]
 }
 {
