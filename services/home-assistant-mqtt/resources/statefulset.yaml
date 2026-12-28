@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: mqtt
+  annotations:
+    configmap.reloader.stakater.com/reload: mqtt-config,mqtt-init
 spec:
   revisionHistoryLimit: 3
   replicas: 1
