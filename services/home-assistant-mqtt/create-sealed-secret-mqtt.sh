@@ -10,8 +10,6 @@ kubectl create secret generic \
     --dry-run=client \
     --namespace=home-assistant \
     mqtt \
-    --from-literal=flashforge-username="flashforge" \
-    --from-literal=flashforge-password="$(print_random)" \
     --from-literal=home-assistant-username="home-assistant" \
     --from-literal=home-assistant-password="$(print_random)" \
     --from-literal=tasmota-username="tasmota" \

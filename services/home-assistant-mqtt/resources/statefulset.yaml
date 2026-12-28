@@ -27,16 +27,6 @@ spec:
         - command:
             - /auth-setup/auth-setup.sh
           env:
-            - name: FLASHFORGE_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  key: flashforge-password
-                  name: mqtt
-            - name: FLASHFORGE_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  key: flashforge-username
-                  name: mqtt
             - name: HOME_ASSISTANT_PASSWORD
               valueFrom:
                 secretKeyRef:

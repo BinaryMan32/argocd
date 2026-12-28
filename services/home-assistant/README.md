@@ -52,13 +52,12 @@ Add the `MQTT` integration with parameters:
 The `Tasmota` integration should be automatically detected.
 Add it and then set the `Area` for each device as noted below.
 
-| Device             | Area        |
-| ------------------ | ----------- |
-| Tasmota_Bench      | Lab         |
-| Tasmota_Desktop    | Bedroom     |
-| Tasmota_FlashForge | Lab         |
-| Tasmota_Music      | Living Room |
-| Tasmota_TV         | Living Room |
+| Device          | Area        |
+| --------------- | ----------- |
+| Tasmota_Bench   | Lab         |
+| Tasmota_Desktop | Bedroom     |
+| Tasmota_Music   | Living Room |
+| Tasmota_TV      | Living Room |
 
 ### Shelly
 

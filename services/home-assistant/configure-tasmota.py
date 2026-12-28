@@ -31,7 +31,6 @@ class Device:
 DEVICES = [
   Device(host='192.168.3.97', name='Bench'),
   Device(host='192.168.3.117', name='Desktop'),
-  Device(host='192.168.3.38', name='FlashForge'),
   Device(host='192.168.3.11', name='Music'),
   Device(host='192.168.3.8', name='TV'),
 ]
