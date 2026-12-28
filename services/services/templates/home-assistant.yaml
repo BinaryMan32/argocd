@@ -16,11 +16,6 @@ spec:
         httpRoute:
           hostname: "home-assistant.{{ .Values.domain.intranet }}"
         home-assistant:
-          service:
-            type: LoadBalancer
-            annotations:
-              metallb.io/loadBalancerIPs: {{ .Values.ipAddress.homeAssistant }}
-              metallb.io/allow-shared-ip: home-assistant
           # Enable COIOT for Shelly
           additionalPorts:
             - name: coiot
@@ -34,7 +29,6 @@ spec:
               protocol: UDP
               annotations:
                 metallb.io/loadBalancerIPs: {{ .Values.ipAddress.homeAssistant }}
-                metallb.io/allow-shared-ip: home-assistant
   destination:
     namespace: home-assistant
     server: {{ .Values.destination.server }}
