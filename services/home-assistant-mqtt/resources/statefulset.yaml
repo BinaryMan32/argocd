@@ -37,6 +37,16 @@ spec:
                 secretKeyRef:
                   key: home-assistant-username
                   name: mqtt
+            - name: READONLY_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: readonly-password
+                  name: mqtt
+            - name: READONLY_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: readonly-username
+                  name: mqtt
             - name: TASMOTA_PASSWORD
               valueFrom:
                 secretKeyRef:

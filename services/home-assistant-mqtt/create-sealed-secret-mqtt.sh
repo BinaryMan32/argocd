@@ -12,6 +12,8 @@ kubectl create secret generic \
     mqtt \
     --from-literal=home-assistant-username="home-assistant" \
     --from-literal=home-assistant-password="$(print_random)" \
+    --from-literal=readonly-username="readonly" \
+    --from-literal=readonly-password="$(print_random)" \
     --from-literal=tasmota-username="tasmota" \
     --from-literal=tasmota-password="$(print_random)" \
     --output=yaml |

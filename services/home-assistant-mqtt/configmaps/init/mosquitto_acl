@@ -1,5 +1,6 @@
-topic read #
 user home-assistant
 topic readwrite #
 user tasmota
 topic readwrite #
+user readonly
+topic read #
