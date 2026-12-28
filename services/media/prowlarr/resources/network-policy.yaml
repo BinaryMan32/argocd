@@ -55,7 +55,8 @@ spec:
               app.kubernetes.io/name: qbittorrent
       ports:
         - protocol: TCP
-          port: http-proxy
+          # http-proxy port; kube-router ignores named ports on sidecar initContainers
+          port: 8888
     # Services controlled by prowlarr
     - to:
         - podSelector:
