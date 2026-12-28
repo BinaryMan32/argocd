@@ -1,0 +1,14 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mqtt-tls
+  annotations:
+    # Wait for the certificate before restarting the broker, which can't start without it
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  secretName: mqtt-tls
+  issuerRef:
+    kind: ClusterIssuer
+    name: intranet-dns01-prod
+  dnsNames:
+    - mqtt.home-assistant.int.fivebytestudios.com

@@ -4,6 +4,7 @@ metadata:
   name: mqtt
   annotations:
     configmap.reloader.stakater.com/reload: mqtt-config,mqtt-init
+    secret.reloader.stakater.com/reload: mqtt-tls
 spec:
   revisionHistoryLimit: 3
   replicas: 1
@@ -83,6 +84,9 @@ spec:
             - mountPath: /mosquitto/auth
               name: auth
               readOnly: true
+            - mountPath: /mosquitto/tls
+              name: tls
+              readOnly: true
       volumes:
         - configMap:
             defaultMode: 432
@@ -96,6 +100,10 @@ spec:
             medium: Memory
             sizeLimit: 1Mi
           name: auth
+        - name: tls
+          secret:
+            defaultMode: 288
+            secretName: mqtt-tls
   volumeClaimTemplates:
     - metadata:
         name: data
