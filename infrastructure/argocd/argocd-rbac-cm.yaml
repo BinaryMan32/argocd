@@ -30,8 +30,4 @@ data:
     g, argocd-services-ops, proj:services:ops
 
     # Local users
-    g, gabe, proj:play-when:ops
-    g, gabe, proj:play-when-dev:ops
-    g, gabe, proj:play-when-stage:ops
-    g, gabe, proj:play-when-prod:ops
     g, homepage, role:homepage
