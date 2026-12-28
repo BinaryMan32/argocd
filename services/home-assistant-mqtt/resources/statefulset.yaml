@@ -17,7 +17,7 @@ spec:
     spec:
       enableServiceLinks: false
       serviceAccountName: default
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 1883
