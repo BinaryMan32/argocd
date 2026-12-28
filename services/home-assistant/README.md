@@ -2,15 +2,21 @@
 
 Deploys home-assistant.
 
+## Connecting
+
+### Port Forward
+
 Once it's deployed, forward a local port to the service:
 
 ```sh
-kubectl -n home-assistant port-forward svc/home-assistant 8123:8123
+kubectl -n home-assistant port-forward svc/home-assistant 8123:8080
 ```
 
 And visit <http://localhost:8123/>
 
-Or use the gateway via <https://home-assistant.int.fivebytestudios.com/>
+### Gateway
+
+Use the gateway via <https://home-assistant.int.fivebytestudios.com/>
 
 ## Mosquitto
 
@@ -85,15 +91,16 @@ Log messages:
 2021-10-09 16:02:20 WARNING (MainThread) [homeassistant.components.webhook] Received message for unregistered webhook eb011e1261e28caab006ef765835a8b7358c0cf8c5f9291aa0dfff2f5a291f68 from 10.42.1.6
 ```
 
-As [documented in the home-assistant chart][home-assistant-bad-request], need to
-configure which ips are allowed to send requests in the home assistant config.
+Home Assistant needs to know which proxies can send requests. It ignores `http`
+in `configuration.yaml`, so set this in the UI under
+**Settings** > **System** > **Network** > **Reverse proxy**:
 
-```yaml
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-  - 10.42.0.0/16
-```
+- Trust X-Forwarded-For: on
+- Trusted proxies: `10.42.0.0/16`
+
+Saving restarts Home Assistant. Confirm the change within 5 minutes or it's
+rolled back. On a new install, use a [port forward](#port-forward) to reach the
+UI.
 
 See also [home-assistant-reverse-proxies][].
 
@@ -110,5 +117,4 @@ kubectl get nodes -o=jsonpath='{range .items[*]}{.spec.podCIDR}{"\n"}{end}'
 10.42.3.0/24
 ```
 
-[home-assistant-bad-request]: https://github.com/k8s-at-home/charts/tree/master/charts/stable/home-assistant#http-400-bad-request-while-accessing-from-your-browser
 [home-assistant-reverse-proxies]: https://www.home-assistant.io/integrations/http#reverse-proxies

@@ -1,9 +1,5 @@
 httpRoute:
   hostname: null
-configuration:
-  trusted_proxies:
-    # Pod addresses, for traefik
-    - 10.42.0.0/16
 
 # https://github.com/pajikos/home-assistant-helm-chart?tab=readme-ov-file#configuration
 # https://github.com/pajikos/home-assistant-helm-chart/blob/main/charts/home-assistant/values.yaml
