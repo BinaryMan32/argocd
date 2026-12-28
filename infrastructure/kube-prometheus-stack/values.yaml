@@ -138,6 +138,23 @@ kube-prometheus-stack:
             # Also handled by root route
             continue: true
 
+    networkPolicy:
+      enabled: true
+      gateway:
+        namespace: traefik
+        podLabels:
+          app.kubernetes.io/name: traefik
+          app.kubernetes.io/instance: traefik
+      additionalIngress:
+        - from:
+            - podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: grafana
+                  app.kubernetes.io/instance: kube-prometheus-stack
+          ports:
+            - port: http-web
+              protocol: TCP
+
     alertmanagerSpec:
       storage:
         volumeClaimTemplate:
@@ -220,6 +237,45 @@ kube-prometheus-stack:
                   query: 'sum by (service,span_name) (rate(traces_spanmetrics_calls_total{$$__tags,status_code="STATUS_CODE_ERROR"}[5m]))'
 
   prometheus:
+    networkPolicy:
+      enabled: true
+      ingress:
+        - from:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: traefik
+              podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: traefik
+                  app.kubernetes.io/instance: traefik
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: homepage
+              podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: homepage
+                  app.kubernetes.io/instance: homepage
+            - podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: grafana
+                  app.kubernetes.io/instance: kube-prometheus-stack
+          ports:
+            - port: http-web
+              protocol: TCP
+        # Prometheus collects its own metrics
+        - from:
+            - podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: prometheus
+          ports:
+            - port: http-web
+              protocol: TCP
+            - port: reloader-web
+              protocol: TCP
+      # The chart's policy always restricts egress, so allow everything
+      egress:
+        - {}
+
     prometheusSpec:
       storageSpec:
         volumeClaimTemplate:
