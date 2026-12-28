@@ -1,6 +1,9 @@
 user home-assistant
 topic readwrite #
 user tasmota
-topic readwrite #
+topic read cmnd/#
+topic write stat/#
+topic write tasmota/discovery/#
+topic write tele/#
 user readonly
 topic read #
