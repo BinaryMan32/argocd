@@ -1,0 +1,36 @@
+# Only allow the namespaces which need them to use the ClusterIssuers, otherwise
+# any namespace could get a trusted certificate for any name in the DNS zones.
+# CertificateRequests, Orders and Challenges are included since they can be
+# created without a Certificate.
+{{- range $name := list "external" "intranet" }}
+{{- $namespaces := (index $.Values $name).allowedNamespaces }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: {{ $name }}-dns01-certificate-issuer
+  annotations:
+    # create before the ClusterIssuers
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["cert-manager.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["certificates", "certificaterequests"]
+      - apiGroups: ["acme.cert-manager.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["orders", "challenges"]
+  matchConditions:
+    - name: uses-{{ $name }}-dns01-issuer
+      expression: >-
+        object.spec.issuerRef.name in ['{{ $name }}-dns01-prod','{{ $name }}-dns01-staging'] &&
+        has(object.spec.issuerRef.kind) &&
+        object.spec.issuerRef.kind == 'ClusterIssuer'
+  validations:
+    - expression: "object.metadata.namespace in {{ $namespaces | toJson | replace "\"" "'" }}"
+      message: "This namespace is not allowed to use the {{ $name }}-dns01 ClusterIssuers"
+{{- end }}

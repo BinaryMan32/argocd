@@ -1,0 +1,12 @@
+{{- range $name := list "external" "intranet" }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: {{ $name }}-dns01-certificate-issuer
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  policyName: {{ $name }}-dns01-certificate-issuer
+  validationActions: ["Deny"]
+{{- end }}

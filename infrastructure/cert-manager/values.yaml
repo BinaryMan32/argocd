@@ -12,8 +12,15 @@ cert-manager:
 email: fettinge@gmail.com
 
 external:
+  # namespaces which can use the ClusterIssuers
+  allowedNamespaces:
+    - traefik
   # override from ArgoCD App
   dnsZones: []
 intranet:
+  # namespaces which can use the ClusterIssuers
+  allowedNamespaces:
+    - home-assistant
+    - traefik
   # override from ArgoCD App
   dnsZones: []
