@@ -23,7 +23,6 @@
     "bazarr",
     "grafana-editors",
     "infra-ops",
-    "jaeger",
     "libation",
     "longhorn",
     "media-ops",
@@ -46,7 +45,6 @@
   "groups": [
     "argocd-play-when-ops",
     "grafana-viewers",
-    "jaeger",
     "play-when-ops",
     "prometheus",
     "seaweedfs-admin"

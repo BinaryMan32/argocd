@@ -78,10 +78,6 @@ spec:
                   certificateRef: root-wildcard-intranet-tls
                   hostname: "homepage.{{ .Values.domain.intranet }}"
                   namespace: homepage
-                jaeger:
-                  certificateRef: root-wildcard-intranet-tls
-                  hostname: "jaeger.{{ .Values.domain.intranet }}"
-                  namespace: jaeger
                 libation:
                   certificateRef: root-wildcard-intranet-tls
                   hostname: "libation.{{ .Values.domain.intranet }}"

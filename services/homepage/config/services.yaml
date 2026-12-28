@@ -443,9 +443,3 @@
         app.kubernetes.io/name in (
           alertmanager
         )
-  - Jaeger:
-      icon: jaeger.png
-      href: "https://jaeger.{{HOMEPAGE_VAR_DOMAIN_INTRANET}}/"
-      description: Tracing
-      namespace: jaeger
-      app: jaeger
