@@ -30,8 +30,6 @@ labels:
     pairs:
       app.kubernetes.io/instance: libation
       app.kubernetes.io/name: libation
-configurations:
-  - ./image-volumes.yaml
 images:
   # browser desktop, libation is installed at startup by config/install-libation.sh
   # versioned tags are commit hashes (debiantrixie-5b3c1a4b-ls147), so pin the digest instead

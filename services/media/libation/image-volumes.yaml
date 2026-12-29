@@ -1,4 +1,0 @@
-# kustomize only replaces images in containers by default, so add the cronjob's image volume
-images:
-  - path: spec/jobTemplate/spec/template/spec/volumes[]/image/reference
-    kind: CronJob
