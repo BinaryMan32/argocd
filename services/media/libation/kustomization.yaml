@@ -43,9 +43,9 @@ images:
   # triggers an audiobookshelf library scan after the cronjob imports books
   - name: curl
     newName: curlimages/curl
-    newTag: 8.24.0
+    newTag: 8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
   # used by config/liberate-watchdog.sh, mounted as an image volume
   - name: jq
     newName: ghcr.io/jqlang/jq
-    newTag: 1.8.2
+    newTag: 1.8.2@sha256:b9c68867e5766576263a222e91db3de422d802069c7af70440e667a95344e486
 buildMetadata: [managedByLabel]

@@ -11,7 +11,7 @@ resources:
 images:
   - name: foundryvtt
     newName: felddy/foundryvtt
-    newTag: 14.371.2
+    newTag: 14.371.2@sha256:c19fb7bfce309a4fc3dc7e652b6303df56eca85fb59f2245038804b20eedf9e6
 configurations:
   - kustomizeconfig.yaml
 buildMetadata: [managedByLabel]

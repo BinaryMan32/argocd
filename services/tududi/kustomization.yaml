@@ -21,5 +21,5 @@ labels:
 images:
   - name: tududi
     newName: chrisvel/tududi
-    newTag: 2.2.0
+    newTag: 2.2.0@sha256:7cc68f9ec7c0ce2ed5e99622b6b4d7419288463853aeae9970dbeb8fb7a78f81
 buildMetadata: [managedByLabel]

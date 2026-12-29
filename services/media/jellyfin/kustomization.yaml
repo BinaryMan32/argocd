@@ -17,11 +17,11 @@ labels:
 images:
   - name: jellyfin
     newName: docker.io/jellyfin/jellyfin
-    newTag: "12.4"
+    newTag: "12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771"
   # same Debian release as the jellyfin image
   - name: gcc
     newName: docker.io/library/gcc
-    newTag: 16.2.0-trixie
+    newTag: 16.2.0-trixie@sha256:e2338072078aed0635b9e06de17d9fe2692adbd6d86515523e9f7cb635dc2e34
 configMapGenerator:
   - name: jellyfin-fake-device-tree
     files:

@@ -26,7 +26,7 @@ home-assistant:
         name: home-assistant-config
   initContainers:
     - name: setup-config
-      image: bash:5.3.20
+      image: bash:5.3.20@sha256:86e6fc84d9b6aee1501da6eeaf3b5c89b7c3dc2b57de12fa4c642d02f8b66fd1
       command: ["/bin/sh"]
       args:
         - /mnt/init/init.sh
