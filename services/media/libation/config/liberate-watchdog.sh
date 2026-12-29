@@ -99,6 +99,16 @@ run_watched() {
   return 1
 }
 
+# log titles audible refused to download, including earlier runs, which liberate skips until their retry time
+# never fails, so the job's result only depends on scan and liberate
+log_failures() {
+  log "info" "listing failed downloads"
+  # print the table as is instead of parsing it, so changes to its columns don't matter
+  # libation masks account emails in its log, but not in this table
+  timeout 60 "$LIBATION_CLI" list-failures | sed -E 's/[^ ]+@[^ ]+/[email]/g' \
+    || log "WARNING" "can't list failed downloads"
+}
+
 # log to the job's output instead of Log.log on the config volume, the CLI's own errors are one line
 # like "Decrypt failed", the cause and exception are only in the log
 # stdout, not stderr, so stderr is still only failures reported by liberate
@@ -121,3 +131,6 @@ fi
 
 log "info" "liberating books"
 run_watched "$LIBATION_CLI" liberate
+liberate_status=$?
+log_failures
+exit "$liberate_status"

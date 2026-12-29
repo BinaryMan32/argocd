@@ -40,6 +40,10 @@ process still does a few bytes of runtime housekeeping io now and then.
 Libation prints no progress without a terminal, so the script also logs each
 download's progress once a minute.
 
+At the end of a run, the script logs every title Audible refused to download,
+with the reason and when it will be retried. Other failures, like decrypt errors,
+are only in the log of the run they happened in.
+
 The image works on copies of `Settings.json` and `AccountsSettings.json`, so
 changes it makes to them aren't saved, and it doesn't update
 `FileLocationsV2.json`. Run a job by hand from the CronJob's Create Job action in
