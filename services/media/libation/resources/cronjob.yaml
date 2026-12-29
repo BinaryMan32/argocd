@@ -141,5 +141,5 @@ spec:
             # used by liberate-watchdog.sh, the libation image doesn't include it
             - name: jq
               image:
-                reference: ghcr.io/jqlang/jq:1.8.2
+                reference: jq
                 pullPolicy: IfNotPresent

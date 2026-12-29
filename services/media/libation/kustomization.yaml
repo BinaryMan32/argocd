@@ -30,6 +30,8 @@ labels:
     pairs:
       app.kubernetes.io/instance: libation
       app.kubernetes.io/name: libation
+configurations:
+  - ./image-volumes.yaml
 images:
   # browser desktop, libation is installed at startup by config/install-libation.sh
   # versioned tags are commit hashes (debiantrixie-5b3c1a4b-ls147), so pin the digest instead
@@ -45,4 +47,8 @@ images:
   - name: curl
     newName: curlimages/curl
     newTag: 8.24.0
+  # used by config/liberate-watchdog.sh, mounted as an image volume
+  - name: jq
+    newName: ghcr.io/jqlang/jq
+    newTag: 1.8.2
 buildMetadata: [managedByLabel]
