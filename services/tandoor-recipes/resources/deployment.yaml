@@ -15,7 +15,7 @@ spec:
       restartPolicy: Always
       containers:
       - name: recipes
-        image: vabene1111/recipes
+        image: tandoor-recipes
         imagePullPolicy: IfNotPresent
         startupProbe:
           httpGet:
