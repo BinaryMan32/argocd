@@ -59,6 +59,24 @@
       "sourceDirectory": "k8s/charts/seaweedfs"
     },
     {
+      "description": "the chart needs to support a new major version of nextcloud before updating the image",
+      "matchDatasources": ["docker"],
+      "matchDepNames": ["nextcloud"],
+      "matchUpdateTypes": ["major"],
+      "prBodyNotes": [
+        "Wait for a chart which uses this major version of Nextcloud, then update both together. Find the version used by the latest chart with:\n\n```sh\nhelm show chart nextcloud --repo https://nextcloud.github.io/helm/ | grep appVersion\n```"
+      ]
+    },
+    {
+      "description": "the nextcloud chart sometimes uses a new major version of nextcloud in a minor update",
+      "matchDatasources": ["helm"],
+      "matchPackageNames": ["nextcloud"],
+      "matchUpdateTypes": ["major", "minor"],
+      "prBodyNotes": [
+        "If this chart uses a new major version of Nextcloud, update the image at the same time. Find the version used by this chart with:\n\n```sh\nhelm show chart nextcloud --repo https://nextcloud.github.io/helm/ --version {{newVersion}} | grep appVersion\n```"
+      ]
+    },
+    {
       "description": "linuxserver docker tags similar to 5.2.4_v2.0.15-ls480 (formerly 5.1.4-r3-ls453)",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["linuxserver/qbittorrent"],
