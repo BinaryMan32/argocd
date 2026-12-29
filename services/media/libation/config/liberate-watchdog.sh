@@ -22,8 +22,7 @@ MANAGED_SETTINGS_FILE=${MANAGED_SETTINGS_FILE:-/managed-settings/settings.json}
 # failed books are reported on stderr, printed after each attempt
 STDERR_FILE=${STDERR_FILE:-/tmp/liberate-stderr.log}
 # the libation image has no jq, so it's mounted from the jq image
-JQ_SOURCE=${JQ_SOURCE:-/tools/jq/jq}
-JQ=${JQ:-/tmp/jq}
+JQ=${JQ:-/tools/jq/jq}
 
 log() {
   printf "%s %s: %s\n" "$(date '+%F %T')" "$1" "$2"
@@ -99,9 +98,6 @@ run_watched() {
   log "ERROR" "libation stalled ${MAX_ATTEMPTS} times, giving up"
   return 1
 }
-
-# image volumes may be mounted noexec, so run a copy
-install -m 755 "$JQ_SOURCE" "$JQ" || exit 1
 
 # log to the job's output instead of Log.log on the config volume, the CLI's own errors are one line
 # like "Decrypt failed", the cause and exception are only in the log
