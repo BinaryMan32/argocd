@@ -19,8 +19,11 @@ PROGRESS_SECONDS=${PROGRESS_SECONDS:-60}
 SETTINGS_FILE=${SETTINGS_FILE:-${LIBATION_CONFIG_INTERNAL:-/config-internal}/Settings.json}
 # config/settings.json, the same settings install-libation.sh restores for the ui
 MANAGED_SETTINGS_FILE=${MANAGED_SETTINGS_FILE:-/managed-settings/settings.json}
-# liberate exits 0 even when books fail, and only reports them on stderr
+# failed books are reported on stderr, printed after each attempt
 STDERR_FILE=${STDERR_FILE:-/tmp/liberate-stderr.log}
+# the libation image has no jq, so it's mounted from the jq image
+JQ_SOURCE=${JQ_SOURCE:-/tools/jq/jq}
+JQ=${JQ:-/tmp/jq}
 
 log() {
   printf "%s %s: %s\n" "$(date '+%F %T')" "$1" "$2"
@@ -35,7 +38,7 @@ io_bytes() {
 log_progress() {
   local file line
   while IFS= read -r file; do
-    line=$(jq -r --arg asin "$(basename "$file" .json)" \
+    line=$("$JQ" -r --arg asin "$(basename "$file" .json)" \
       'select(.ContentLength > 0) | "\($asin) \(.WritePosition / 1048576 | floor)/\(.ContentLength / 1048576 | floor) MiB (\(.WritePosition * 100 / .ContentLength | floor)%)"' \
       "$file" 2>/dev/null)
     [[ -n "$line" ]] && log "info" "$line"
@@ -97,12 +100,15 @@ run_watched() {
   return 1
 }
 
+# image volumes may be mounted noexec, so run a copy
+install -m 755 "$JQ_SOURCE" "$JQ" || exit 1
+
 # log to the job's output instead of Log.log on the config volume, the CLI's own errors are one line
 # like "Decrypt failed", the cause and exception are only in the log
 # stdout, not stderr, so stderr is still only failures reported by liberate
 # no theme, the default writes color codes
 # apply managed settings, so changes in git don't wait for the ui to start and apply them
-jq --slurpfile managed "$MANAGED_SETTINGS_FILE" '. + $managed[0] | .Serilog.WriteTo = [{
+"$JQ" --slurpfile managed "$MANAGED_SETTINGS_FILE" '. + $managed[0] | .Serilog.WriteTo = [{
   Name: "Console",
   Args: {
     outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss} [{Level:u3}] {Message:lj}{NewLine}{Exception}",

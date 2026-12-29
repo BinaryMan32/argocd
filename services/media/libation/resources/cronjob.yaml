@@ -81,6 +81,9 @@ spec:
                 - mountPath: /managed-settings
                   name: settings
                   readOnly: true
+                - mountPath: /tools/jq
+                  name: jq
+                  readOnly: true
           containers:
             # audiobookshelf can't watch for files written over nfs by another client, so ask it to scan
             - name: audiobookshelf-scan
@@ -135,3 +138,8 @@ spec:
             - name: settings
               configMap:
                 name: libation-settings
+            # used by liberate-watchdog.sh, the libation image doesn't include it
+            - name: jq
+              image:
+                reference: ghcr.io/jqlang/jq:1.8.2
+                pullPolicy: IfNotPresent
