@@ -21,5 +21,5 @@ labels:
 images:
   - name: homebox
     newName: ghcr.io/sysadminsmedia/homebox
-    newTag: 0.27.1-rootless
+    newTag: 0.27.1-rootless@sha256:6bb4472e91d3084d292ce654772e26df765d01aa0d38aa7077a7bb07b7d44ac7
 buildMetadata: [managedByLabel]

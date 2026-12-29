@@ -23,7 +23,7 @@ labels:
 images:
   - name: lldap
     newName: docker.io/lldap/lldap
-    newTag: v0.6.4-alpine-rootless
+    newTag: v0.6.4-alpine-rootless@sha256:98f9d3d5f73e8390fdb4a01bb571e3aa8a0b317724e7641f4bbb5f4219e37e58
 configMapGenerator:
   - name: bootstrap
     files:

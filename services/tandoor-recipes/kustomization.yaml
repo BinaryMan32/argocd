@@ -17,5 +17,5 @@ labels:
 images:
   - name: tandoor-recipes
     newName: vabene1111/recipes
-    newTag: 2.7.12
+    newTag: 2.7.12@sha256:03b17d8e70b94ea940df0e2d4ce39eacf25f89e8e1d15faeab44d69db6aea2d4
 buildMetadata: [managedByLabel]
