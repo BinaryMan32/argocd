@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":separateMultipleMajorReleases"
+    ":separateMultipleMajorReleases",
+    "docker:pinDigests"
   ],
   "assigneesFromCodeOwners": true,
   "reviewersFromCodeOwners": true,
@@ -13,16 +14,22 @@
   "packageRules": [
     {
       "description": [
-        "automatically merge all patch updates",
+        "automatically merge all patch updates, and new images published with the same tag",
         "wait a day in case a bad release is pulled, unless the release time is unknown"
       ],
       "matchUpdateTypes": [
-        "patch"
+        "patch",
+        "digest"
       ],
       "matchCurrentVersion": "!/^0/",
       "automerge": true,
       "minimumReleaseAge": "1 day",
       "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "the custom regexes don't match digests, and changing the postgres image restarts the database",
+      "matchManagers": ["custom.regex"],
+      "pinDigests": false
     },
     {
       "description": "create one PR per postgres/CNPG cluster",
