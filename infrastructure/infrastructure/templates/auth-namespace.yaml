@@ -1,0 +1,9 @@
+# Used by authelia and lldap
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: auth
+  labels:
+    # https://kubernetes.io/docs/concepts/security/pod-security-standards/
+    # Blocks pods which run as root or could take over the node
+    pod-security.kubernetes.io/enforce: restricted

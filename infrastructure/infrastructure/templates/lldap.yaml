@@ -15,6 +15,4 @@ spec:
     namespace: auth
     server: {{ .Values.destination.server }}
   syncPolicy:
-    syncOptions:
-      - CreateNamespace=true
     automated: {}
