@@ -12,9 +12,21 @@ spec:
       backoffLimit: 2
       template:
         spec:
+          # curl_user in the image
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 100
+            runAsGroup: 101
+            seccompProfile:
+              type: RuntimeDefault
           containers:
             - name: mailgun-keepalive
               image: curl
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
               env:
                 - name: MAILGUN_DOMAIN_NAME
                   value: mail.fivebytestudios.com
