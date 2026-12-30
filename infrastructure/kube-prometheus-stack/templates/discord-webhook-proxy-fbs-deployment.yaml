@@ -17,9 +17,21 @@ spec:
         app: discord-webhook-proxy
         instance: fbs
     spec:
+      # nginx user in the image
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: nginx
           image: {{ .Values.discordWebhookProxy.image }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           ports:
             - name: http
               containerPort: 80
@@ -34,6 +46,14 @@ spec:
             - name: nginx-config-templates
               mountPath: /etc/nginx/templates
               readOnly: true
+            # paths nginx writes to: https://hub.docker.com/_/nginx
+            # conf.d is generated from the templates on startup
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+            - name: run
+              mountPath: /run
           readinessProbe:
             httpGet:
               path: /health
@@ -49,4 +69,10 @@ spec:
         - name: nginx-config-templates
           configMap:
             name: discord-webhook-proxy-templates
+        - name: nginx-config
+          emptyDir: {}
+        - name: nginx-cache
+          emptyDir: {}
+        - name: run
+          emptyDir: {}
       automountServiceAccountToken: false
