@@ -46,7 +46,19 @@ Generate a new [classic personal access token](https://github.com/settings/token
 
 - Note: `mercury container registry`
 - Expiration: `No Expiration`
-- Select scopes: `read:packages`
+- Select scopes: none, leave every box unchecked
+
+The token is only used to log in, which may give higher rate limits.
+Public images don't need any scopes.
+Don't add `read:packages`, since the cache doesn't ask for a login.
+Anyone who can reach it could then pull private images and Helm charts.
+
+Private packages come directly from GitHub, using their own credentials:
+
+- Images: nodes ask this cache first, which answers that the image doesn't exist.
+  They then pull it from `ghcr.io` using the image pull secret.
+- Helm charts: Argo CD never uses this cache.
+  It pulls them from `ghcr.io` using a repository secret.
 
 Configure the TrueNAS distribution app by setting the environment variables:
 
