@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+# Sealed values start with the length of the RSA encrypted session key, which is
+# 512 bytes (0x0200) for the 4096 bit sealed-secrets key. This is always "Ag" and
+# a letter from A to D in base64. The key, its length and the 16 byte AES-GCM tag
+# add up to at least 530 bytes, which is over 700 characters in base64.
+[[allowlists]]
+description = "values encrypted by sealed-secrets"
+condition = "AND"
+paths = ['''sealed-secret[^/]*\.yaml$''']
+regexTarget = "line"
+regexes = ['''^\s+[\w.-]+: Ag[A-D][A-Za-z0-9+/]{700,}={0,2}\s*$''']

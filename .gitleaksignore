@@ -1,0 +1,11 @@
+# metallb memberlist key, removed in 2023 and no longer used
+3c10489a81043d3fae301efc04bef0a58ecc6918:infrastructure/metallb/secret.yaml:generic-api-key:3
+3c10489a81043d3fae301efc04bef0a58ecc6918:infrastructure/metallb/secret.yaml:kubernetes-secret-yaml:2
+# label name, not a secret
+9c90f8f9de1526bba2b9bf46e229238b06b8c786:infrastructure/seaweed/resources/seaweed-servicemonitor.yaml:generic-api-key:12
+# sealed secrets, in files without sealed-secret in the name
+1bfa0d6988b4c7ed6c692c29293fbd373c7198e2:infrastructure/argocd/webhook-gitlab-secret.yaml:generic-api-key:9
+48603b623839ede8d8220a00e04e702098923565:infrastructure/mailgun-keepalive/resources/mailgun-keepalive-sending-api-key.yaml:generic-api-key:10
+dc6a0cf2f247fda148434ce894978366d834590f:infrastructure/tempo/templates/seaweedfs-tempo-secret.yaml:generic-api-key:10
+f941607cbbec228b6589730f9b8a2acbff340fda:kust.yaml:generic-api-key:342
+f941607cbbec228b6589730f9b8a2acbff340fda:kust.yaml:generic-api-key:343
