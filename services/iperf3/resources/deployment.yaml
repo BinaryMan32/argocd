@@ -18,9 +18,8 @@ spec:
     spec:
       containers:
         - name: iperf3
-          image: alpine
-          command: ["/bin/sh", "-c"]
-          args: ["apk update && apk add --no-cache iperf3 && iperf3 --server --verbose"]
+          image: iperf3
+          args: ["--server", "--verbose"]
           ports:
             - name: test-tcp
               containerPort: 5201

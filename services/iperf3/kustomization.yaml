@@ -10,7 +10,7 @@ labels:
       app.kubernetes.io/instance: iperf3
       app.kubernetes.io/name: iperf3
 images:
-  - name: alpine
-    newName: alpine
-    newTag: "3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
+  - name: iperf3
+    newName: networkstatic/iperf3
+    newTag: 3.22.1@sha256:e449b7d4aa1e06076cb7645308bee5e25f7ad430741aa3e3c1fe2c592d6ea2f6
 buildMetadata: [managedByLabel]
