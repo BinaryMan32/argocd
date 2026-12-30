@@ -1,6 +1,6 @@
 # Prevents CI jobs from using up the cluster's memory and storage. The runner's limit in
 # play-when-gitlab-chart allows 8 jobs at once, each with memory limits of up to 5.5Gi (build,
-# helper and postgres), so change both together. Finished jobs still count for about 30 seconds
+# helper and postgres), so change both together. Finished jobs still count for a few seconds
 # while their pods shut down. The runner is configured to retry if this makes a job exceed the
 # quota. Also leaves enough room to replace the runner's cache volume.
 # Pods are rejected if any of their containers don't have a memory limit.
