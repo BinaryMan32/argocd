@@ -17,9 +17,20 @@ spec:
       automountServiceAccountToken: true
       dnsPolicy: ClusterFirst
       enableServiceLinks: true
+      # node user, which owns /app in the image
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: homepage
           image: homepage
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           # services/services/templates/homepage.yaml appends HOMEPAGE_ALLOWED_HOSTS
           # and the HOMEPAGE_VAR_DOMAIN_* suffixes used in config/services.yaml
           env:
