@@ -13,4 +13,4 @@ kubectl create secret generic \
     mailgun-keepalive-sending-api-key \
     --from-literal=sending_api_key="$sending_api_key" \
     --output=yaml |
-kubeseal --format=yaml --sealed-secret-file=$script_dir/resources/mailgun-keepalive-sending-api-key.yaml
+kubeseal --format=yaml --sealed-secret-file=$script_dir/resources/sealed-secret-sending-api-key.yaml

@@ -15,10 +15,10 @@ resources:
 - httproute.yaml
 - github-webhook-httproute.yaml
 - github-webhook-ipallow-middleware.yaml
-- github-webhook-secret.yaml
+- sealed-secret-github-webhook.yaml
 - gitlab-webhook-httproute.yaml
 - gitlab-webhook-ipallow-middleware.yaml
-- gitlab-webhook-secret.yaml
+- sealed-secret-gitlab-webhook.yaml
 - sealed-secret-authelia-oidc-argocd.yaml
 patches:
 - path: argocd-cm.yaml

@@ -9,4 +9,4 @@ kubectl create secret generic \
     mailgun-keepalive-recipient-address \
     --from-literal=recipient_email_address="$recipient_email_address" \
     --output=yaml |
-kubeseal --format=yaml --sealed-secret-file=$script_dir/resources/mailgun-keepalive-recipient-address.yaml
+kubeseal --format=yaml --sealed-secret-file=$script_dir/resources/sealed-secret-recipient-address.yaml

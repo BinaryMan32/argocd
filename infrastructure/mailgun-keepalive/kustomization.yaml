@@ -2,8 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - resources/mailgun-keepalive-cronjob.yaml
-  - resources/mailgun-keepalive-recipient-address.yaml
-  - resources/mailgun-keepalive-sending-api-key.yaml
+  - resources/sealed-secret-recipient-address.yaml
+  - resources/sealed-secret-sending-api-key.yaml
 labels:
   - includeTemplates: true
     pairs:
