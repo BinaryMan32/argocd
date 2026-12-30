@@ -35,3 +35,7 @@ spec:
     - p, proj:{{ .Values.project.name }}:ops, applications, sync, {{ .Values.project.name }}/*, allow
     - p, proj:{{ .Values.project.name }}:ops, applicationsets, get, {{ .Values.project.name }}/*, allow
     - p, proj:{{ .Values.project.name }}:ops, logs, get, {{ .Values.project.name }}/*, allow
+    # Send the mailgun keepalive email on demand
+    - p, proj:{{ .Values.project.name }}:ops, applications, action/batch/CronJob/create-job, {{ .Values.project.name }}/mailgun-keepalive, allow
+    # Delete finished mailgun keepalive jobs
+    - p, proj:{{ .Values.project.name }}:ops, applications, delete/batch/Job/mail/*, {{ .Values.project.name }}/mailgun-keepalive, allow
