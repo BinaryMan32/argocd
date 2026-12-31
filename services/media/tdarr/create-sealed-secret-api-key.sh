@@ -20,4 +20,4 @@ kubectl create secret generic \
     homepage-tdarr \
     --from-literal=HOMEPAGE_VAR_TDARR_KEY="$api_key" \
     --output=yaml |
-kubeseal --format=yaml --sealed-secret-file=$script_dir/../../homepage/templates/sealed-secret-homepage-tdarr.yaml
+kubeseal --format=yaml --sealed-secret-file=$script_dir/../../homepage/resources/sealed-secret-homepage-tdarr.yaml
