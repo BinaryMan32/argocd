@@ -21,9 +21,27 @@ spec:
       enableServiceLinks: false
       serviceAccountName: default
       automountServiceAccountToken: false
+      # starts as root to install libation, then runs the desktop as PUID/PGID
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: libation
           image: libation
+          securityContext:
+            # also stops the image's passwordless sudo from working
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+              # needed by the image's init and config/install-libation.sh
+              add:
+                - CHOWN
+                - DAC_OVERRIDE
+                - FOWNER
+                - KILL
+                - SETGID
+                - SETUID
           # https://docs.linuxserver.io/selkies/user-guide/configuration/
           env:
             - name: PUID
