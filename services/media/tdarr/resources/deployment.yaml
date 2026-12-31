@@ -21,17 +21,29 @@ spec:
       enableServiceLinks: false
       serviceAccountName: default
       automountServiceAccountToken: false
+      # https://docs.tdarr.io/docs/installation/docker/run-compose#running-as-a-non-root-user-optional
+      securityContext:
+        runAsUser: 2000
+        # the image's own files are writable by group 0
+        runAsGroup: 0
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
         # tdarr reads OIDC credentials from a json file, which a secret can't template
         - name: sso-credentials
           image: tdarr
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           command:
             - sh
             - -c
             - >-
               printf '{"issuer":"%s","client_id":"%s","client_secret":"%s","redirect_uri":"%s"}'
               "$ISSUER" "$CLIENT_ID" "$CLIENT_SECRET" "$REDIRECT_URI" > /sso/oidc.json &&
-              chown 2000:2000 /sso/oidc.json &&
               chmod 600 /sso/oidc.json
           env:
             - name: ISSUER
@@ -55,12 +67,13 @@ spec:
       containers:
         - name: tdarr
           image: tdarr
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           # https://docs.tdarr.io/docs/installation/variables#tdarr-server-variables
           env:
-            - name: PUID
-              value: "2000"
-            - name: PGID
-              value: "2000"
             - name: UMASK
               value: "002"
             - name: TZ
