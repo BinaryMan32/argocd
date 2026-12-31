@@ -56,7 +56,8 @@ client → Cloudflare edge (TLS) → tunnel → cloudflared
    with `cloudflared tunnel login` when needed.
 5. remove `~/.cloudflared`
 6. uninstall `cloudflared`
-7. Set up [external-dns](../external-dns/README.md).
+7. [Block plain HTTP](#blocking-plain-http) in the `wildfreddy.net` zone.
+8. Set up [external-dns](../external-dns/README.md).
 
 ## Adding a Tunnel
 
@@ -70,6 +71,24 @@ client → Cloudflare edge (TLS) → tunnel → cloudflared
    with `target` set to `<tunnel UUID>.cfargotunnel.com`.
 5. Add an [external-dns](../external-dns/README.md) instance for the Gateway.
    A domain in another Cloudflare account needs its own API token.
+6. [Block plain HTTP](#blocking-plain-http) in the domain's zone.
+
+## Blocking Plain HTTP
+
+By default, Cloudflare accepts both HTTP and HTTPS, and sends both through the tunnel.
+The tunnels only receive webhooks, so block HTTP instead of redirecting it to HTTPS.
+This way a webhook configured with an `http://` URL fails, instead of sending each request
+unencrypted before following the redirect.
+
+This isn't managed by ArgoCD. In the [Cloudflare dashboard][dashboard], add a
+[custom rule][custom-rules] to each zone:
+
+* **Rule name**: `Block plain HTTP`
+* **Field**: `SSL/HTTPS`, with **Value** switched off.
+  The **Expression Preview** should show `(not ssl)`.
+* **Choose action**: `Block`
+
+Leave **Always Use HTTPS** off. The rule applies to every proxied hostname in the zone.
 
 ## Verification
 
@@ -99,3 +118,4 @@ address must read it from `X-Forwarded-For`, for example
 [local]: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/
 [install]: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/
 [dashboard]: https://dash.cloudflare.com/
+[custom-rules]: https://developers.cloudflare.com/waf/custom-rules/
