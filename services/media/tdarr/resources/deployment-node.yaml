@@ -21,6 +21,14 @@ spec:
       enableServiceLinks: false
       serviceAccountName: default
       automountServiceAccountToken: false
+      # https://docs.tdarr.io/docs/installation/docker/run-compose#running-as-a-non-root-user-optional
+      securityContext:
+        runAsUser: 2000
+        # the image's own files are writable by group 0
+        runAsGroup: 0
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       affinity:
         nodeAffinity:
           # keep cpu heavy transcodes off control plane nodes
@@ -50,16 +58,17 @@ spec:
       containers:
         - name: tdarr-node
           image: tdarr-node
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           env:
             # the server saves node options by name
             - name: nodeName
               valueFrom:
                 fieldRef:
                   fieldPath: spec.nodeName
-            - name: PUID
-              value: "2000"
-            - name: PGID
-              value: "2000"
             - name: UMASK
               value: "002"
             - name: TZ
