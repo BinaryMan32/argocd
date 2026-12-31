@@ -97,6 +97,12 @@ spec:
                 secretKeyRef:
                   name: tdarr-api-key
                   key: api-key
+            # only used to create the admin user when there are no users yet
+            - name: seededAdminPassword
+              valueFrom:
+                secretKeyRef:
+                  name: tdarr-admin-password
+                  key: password
             # https://docs.tdarr.io/docs/other/single-sign-on
             - name: oidcSsoEnabled
               value: "true"

@@ -42,14 +42,20 @@ Secrets are created by scripts, which must run before syncing:
 - `infrastructure/authelia/create-sealed-secrets-oidc.sh tdarr` for the OIDC
   client, which an init container writes into the credentials file tdarr reads
 - `services/media/tdarr/create-sealed-secret-api-key.sh` for the API key
+- `services/media/tdarr/create-sealed-secret-admin-password.sh` for the password
+  of the `admin` user
 
 Tdarr only lets existing users sign in with SSO, matched by email. On the first
-start with authentication enabled, tdarr creates an `admin` user whose password
-is the API key:
+start with authentication enabled, tdarr creates an `admin` user with this
+password:
 
 ```sh
-kubectl --namespace=media get secret tdarr-api-key --template='{{index .data "api-key" | base64decode}}{{"\n"}}'
+kubectl --namespace=media get secret tdarr-admin-password --template='{{index .data "password" | base64decode}}{{"\n"}}'
 ```
+
+The secret only sets the initial password. To change it later, run the script
+again, then sign in as `admin` and enter the new password under
+**Tools → Account**.
 
 Sign in as `admin`, then under **Tools → Users** add an SSO-only user for each
 person with the email from their Authelia account. Keep the `admin` user as a
