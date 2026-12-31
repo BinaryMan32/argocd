@@ -67,6 +67,9 @@ traefik:
         external: true
       http:
         aliasHeadersStrategy: reject
+        # <namespace>_<name>@kubernetescrd, see templates/security-headers-middleware.yaml
+        middlewares:
+          - traefik_security-headers@kubernetescrd
     web-cloudflare:
       port: 7080
       exposedPort: 80
@@ -90,6 +93,9 @@ traefik:
         relay: true
       http:
         aliasHeadersStrategy: reject
+        # <namespace>_<name>@kubernetescrd, see templates/security-headers-middleware.yaml
+        middlewares:
+          - traefik_security-headers@kubernetescrd
       # The VPS starts each connection with a PROXY protocol header containing the client IP
       proxyProtocol:
         trustedIPs:

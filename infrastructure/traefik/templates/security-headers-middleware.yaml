@@ -1,0 +1,21 @@
+# Response headers for every site on the public HTTPS entrypoints, see ports in values.yaml.
+#
+# Headers here replace the ones from the app, so only add a header if one value suits every site.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: security-headers
+  annotations:
+    # Traefik returns 404 for every route on an entrypoint which uses a missing middleware
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  headers:
+    # HSTS: browsers only use HTTPS for the site until this many seconds after the last visit.
+    # To undo it sooner, replace stsSeconds with this (stsSeconds: 0 only removes the header):
+    #   customResponseHeaders:
+    #     Strict-Transport-Security: max-age=0
+    stsSeconds: 300
+    # Browsers use the Content-Type sent by the site instead of guessing it from the contents, so an
+    # uploaded file can't run as a script unless it's served as one. This only affects responses,
+    # not uploads. Scripts and stylesheets served with the wrong Content-Type are blocked.
+    contentTypeNosniff: true
