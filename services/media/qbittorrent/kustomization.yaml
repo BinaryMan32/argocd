@@ -22,8 +22,6 @@ images:
   - name: gluetun
     newName: qmcgaw/gluetun
     newTag: v3.41.4@sha256:b395fc6795b153dbbbee49e30a44b3684dc111e924d4ccdf0b48d9c42a40a3f6
-  - name: busybox
-    newTag: 1.38.0-glibc@sha256:e4d2621adcb9d3faccbe09f959971a16c1b34e1fdeafa8b62d37f8b139abf67b
 configMapGenerator:
   - name: qbittorrent-gluetun-config
     files:
