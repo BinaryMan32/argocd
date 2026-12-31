@@ -93,8 +93,9 @@ original and the transcode in
 [video-compare](https://github.com/pixop/video-compare), then sends the chosen
 verdict back to tdarr.
 
-It needs `video-compare`, the media share mounted locally, and a tdarr API key
-stored in the desktop keyring:
+It needs `video-compare`, the media share mounted locally, and its own tdarr API
+key. Create a key named `review-staged` under **Tools → API Keys**, then store it
+in the desktop keyring:
 
 ```sh
 sudo apt install libsecret-tools
