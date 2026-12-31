@@ -14,7 +14,7 @@ spec:
     # To undo it sooner, replace stsSeconds with this (stsSeconds: 0 only removes the header):
     #   customResponseHeaders:
     #     Strict-Transport-Security: max-age=0
-    stsSeconds: 300
+    stsSeconds: 86400
     # Browsers use the Content-Type sent by the site instead of guessing it from the contents, so an
     # uploaded file can't run as a script unless it's served as one. This only affects responses,
     # not uploads. Scripts and stylesheets served with the wrong Content-Type are blocked.
