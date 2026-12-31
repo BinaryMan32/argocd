@@ -15,14 +15,36 @@ spec:
       enableServiceLinks: false
       serviceAccountName: default
       automountServiceAccountToken: false
+      # https://docs.linuxserver.io/misc/non-root/
+      securityContext:
+        runAsUser: 2000
+        runAsGroup: 2000
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        # The image needs /run to be owned by the user it runs as, but an
+        # emptyDir is owned by root, so create a directory inside it
+        - name: create-run
+          image: prowlarr
+          command: [mkdir, -p, /run-parent/run]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+          - mountPath: /run-parent
+            name: run-parent
       containers:
         - name: prowlarr
           image: prowlarr
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           env:
-            - name: PUID
-              value: "2000"
-            - name: PGID
-              value: "2000"
             - name: TZ
               value: America/Chicago
           ports:
@@ -36,7 +58,12 @@ spec:
           volumeMounts:
           - mountPath: /config
             name: config
+          - mountPath: /run
+            name: run-parent
+            subPath: run
       volumes:
         - name: config
           persistentVolumeClaim:
             claimName: prowlarr-config
+        - name: run-parent
+          emptyDir: {}
