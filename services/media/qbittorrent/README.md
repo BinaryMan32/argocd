@@ -38,3 +38,6 @@ Documents other manual configuration in **Tools** > **Options...**
         - check **Bypass authentication for clients on localhost** (allows gluetun sidecar to set port forward)
         - check **Bypass authentication for clients in whitelisted IP subnets**: `10.42.0.0/16` (cluster pod CIDR)\
           Access restricted by the [network policy](resources/network-policy.yaml)
+- **Advanced**
+    - Network interface: `tun0` (only use the VPN, in addition to gluetun's firewall)
+    - Optional IP address to bind to: `All IPv4 addresses`
