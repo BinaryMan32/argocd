@@ -16,9 +16,28 @@ spec:
       serviceAccountName: default
       automountServiceAccountToken: false
       initContainers:
+        # The image needs /run to be owned by the user it runs as, but an
+        # emptyDir is owned by root, so create a directory inside it
+        - name: create-run
+          image: qbittorrent
+          command: [mkdir, -p, /run-parent/run]
+          securityContext:
+            runAsUser: 2000
+            runAsGroup: 2000
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+          - mountPath: /run-parent
+            name: run-parent
         - name: gluetun
           image: gluetun
           restartPolicy: Always
+          # needs to run as root to set up the VPN and firewall
           securityContext:
             capabilities:
               add:
@@ -76,11 +95,18 @@ spec:
       containers:
         - name: qbittorrent
           image: qbittorrent
+          # https://docs.linuxserver.io/misc/non-root/
+          securityContext:
+            runAsUser: 2000
+            runAsGroup: 2000
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           env:
-            - name: PUID
-              value: "2000"
-            - name: PGID
-              value: "2000"
             - name: TZ
               value: America/Chicago
           ports:
@@ -102,6 +128,9 @@ spec:
             name: config
           - mountPath: /data/torrents
             name: torrents
+          - mountPath: /run
+            name: run-parent
+            subPath: run
       # gluetun runs its own dns server and updates /etc/resolv.conf to use 127.0.0.1
       # k8s uses dnsPolicy "ClusterFirst" by default which adds search paths for cluster services, etc.
       # These don't make sense because the gluetun dns can't resolve cluster names.
@@ -120,6 +149,8 @@ spec:
         - name: gluetun-config
           configMap:
             name: qbittorrent-gluetun-config
+        - name: run-parent
+          emptyDir: {}
         - name: dev-net-tun
           hostPath:
             path: /dev/net/tun
