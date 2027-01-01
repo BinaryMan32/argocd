@@ -40,4 +40,4 @@ Documents other manual configuration in **Tools** > **Options...**
           Access restricted by the [network policy](resources/network-policy.yaml)
 - **Advanced**
     - Network interface: `tun0` (only use the VPN, in addition to gluetun's firewall)
-    - Optional IP address to bind to: `All IPv4 addresses`
+    - Optional IP address to bind to: `All addresses` (the VPN supports IPv6)
