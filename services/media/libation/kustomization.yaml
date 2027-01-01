@@ -39,7 +39,7 @@ images:
   # official cli image, match LIBATION_VERSION in config/install-libation.sh since both open the database
   - name: libation-cli
     newName: docker.io/rmcrackan/libation
-    newTag: 14.6.0@sha256:aedb594d7a37f9058509e08e7de7c85bada050aedd1869750160e6141247e263
+    newTag: 14.6.1@sha256:3d626ddc716b177cb979283ff1c4a89b7d73aca4d96af83180ee9a9c6e657dea
   # triggers an audiobookshelf library scan after the cronjob imports books
   - name: curl
     newName: curlimages/curl
