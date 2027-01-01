@@ -39,9 +39,16 @@ spec:
           restartPolicy: Always
           # needs to run as root to set up the VPN and firewall
           securityContext:
+            allowPrivilegeEscalation: false
             capabilities:
+              drop:
+                - ALL
               add:
                 - NET_ADMIN
+                # ping health checks
+                - NET_RAW
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - name: gluetun
               containerPort: 8000
@@ -54,6 +61,12 @@ spec:
               path: /v1/publicip/ip
               port: gluetun
           env:
+            # Owner of the files it writes, e.g. the forwarded port. Any user other
+            # than root would need more capabilities.
+            - name: PUID
+              value: "0"
+            - name: PGID
+              value: "0"
             # https://github.com/qdm12/gluetun-wiki/blob/main/setup/providers/protonvpn.md
             - name: VPN_SERVICE_PROVIDER
               value: protonvpn
