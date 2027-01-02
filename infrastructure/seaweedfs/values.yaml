@@ -55,6 +55,23 @@ seaweedfs:
       dataCenter: "griffin"
       nodeSelector: |
         topology.kubernetes.io/zone: "turing0"
+      podSecurityContext:
+        enabled: true
+        # the image's seaweed user
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        # data volume was created when the volume server ran as root
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containerSecurityContext:
+        enabled: true
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
     griffin-turing1:
       replicas: 3
       rack: "turing1"
