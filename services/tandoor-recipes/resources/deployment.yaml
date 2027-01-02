@@ -13,10 +13,22 @@ spec:
   template:
     spec:
       restartPolicy: Always
+      securityContext:
+        # the image's nginx user, which owns the nginx directories
+        runAsUser: 100
+        runAsGroup: 101
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: recipes
         image: tandoor-recipes
         imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
         startupProbe:
           httpGet:
             httpHeaders:
