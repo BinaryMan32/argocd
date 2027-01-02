@@ -90,6 +90,28 @@ Configure the plugin with:
 | radarr | `{{{args.userVariables.global.radarr_host}}}` | `{{{args.userVariables.global.radarr_api_key}}}` |
 | sonarr | `{{{args.userVariables.global.sonarr_host}}}` | `{{{args.userVariables.global.sonarr_api_key}}}` |
 
+## Flows
+
+Tdarr keeps flows in its database, so argocd doesn't deploy them. Exported copies
+are saved in [flows](flows):
+
+- [Shrink Big Videos](flows/shrink-big-videos.json)
+
+After changing a flow in the UI, export it again. Tdarr names the download
+`data.txt`, but it contains JSON. Format it to keep diffs readable:
+
+```sh
+jq . ~/Downloads/data.txt > services/media/tdarr/flows/shrink-big-videos.json
+```
+
+Before committing, check that API keys only appear as
+[global variables](#radarr-and-sonarr).
+
+To restore a flow, paste the file into **Import JSON Flow Template** under
+**Flows → Flow +**.
+Then under **Libraries**, open the **Transcode Options** of each library which
+should use the flow, and select it there.
+
 ## Reviewing transcodes
 
 Add the **Require Review** flow plugin before **Replace Original File** to hold

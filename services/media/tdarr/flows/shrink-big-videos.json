@@ -1,0 +1,1352 @@
+{
+  "_id": "bcDpKUcN_",
+  "name": "Shrink Big Videos",
+  "description": "Shrink Big Videos",
+  "tags": "",
+  "flowPlugins": [
+    {
+      "name": "Ensure file has up-to-date Metadata",
+      "sourceRepo": "Community",
+      "pluginName": "runMkvPropEdit",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "k8mmxUYSq",
+      "position": {
+        "x": 132,
+        "y": 876
+      }
+    },
+    {
+      "name": "SVT-AV1 encoder preset",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandCustomArguments",
+      "version": "1.0.0",
+      "id": "zXDE2p5co",
+      "position": {
+        "x": 552,
+        "y": 360
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "outputArguments": "-preset 6"
+      }
+    },
+    {
+      "name": "Notify Radarr Rename",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "3.0.0",
+      "id": "OlxN5N6pp",
+      "position": {
+        "x": 420,
+        "y": 1476
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "arr_api_key": "{{{args.userVariables.global.radarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_host}}}"
+      }
+    },
+    {
+      "name": "Notify Sonarr Rename",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "3.0.0",
+      "id": "U7wb1QaU-",
+      "position": {
+        "x": 240,
+        "y": 1476
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.sonarr_host}}}"
+      }
+    },
+    {
+      "name": "Notify Radarr Transcode",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "3.0.0",
+      "id": "qwmatSru7",
+      "position": {
+        "x": 468,
+        "y": 1380
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "arr_api_key": "{{{args.userVariables.global.radarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_host}}}"
+      }
+    },
+    {
+      "name": "Apply Sonarr naming policy",
+      "sourceRepo": "Community",
+      "pluginName": "applyRadarrOrSonarrNamingPolicy",
+      "version": "1.0.0",
+      "id": "5alGBCrzY",
+      "position": {
+        "x": 264,
+        "y": 1428
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_host": "{{{args.userVariables.global.sonarr_host}}}",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_api_key}}}"
+      }
+    },
+    {
+      "name": "File is H264",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "92iCNT4SA",
+      "position": {
+        "x": 792,
+        "y": -168
+      }
+    },
+    {
+      "name": "Check if h264",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoCodec",
+      "version": "1.0.0",
+      "inputsDB": {
+        "codec": "h264"
+      },
+      "fpEnabled": true,
+      "id": "-uCoYx-CJ",
+      "position": {
+        "x": 876,
+        "y": -240
+      }
+    },
+    {
+      "name": "Is Overall Bitrate Less than 1.3M?",
+      "sourceRepo": "Community",
+      "pluginName": "checkOverallBitrate",
+      "version": "1.0.0",
+      "inputsDB": {
+        "unit": "bps",
+        "lessThan": "1300000"
+      },
+      "fpEnabled": true,
+      "id": "Csx2xOd9E",
+      "position": {
+        "x": 156,
+        "y": 72
+      }
+    },
+    {
+      "name": "Video is 576p. Checking the video bitrate.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "jhYJf3Cce",
+      "position": {
+        "x": 156,
+        "y": 0
+      }
+    },
+    {
+      "name": "Is Overall Bitrate Less than 1.2M?",
+      "sourceRepo": "Community",
+      "pluginName": "checkOverallBitrate",
+      "version": "1.0.0",
+      "inputsDB": {
+        "unit": "bps",
+        "lessThan": "1200000"
+      },
+      "fpEnabled": true,
+      "id": "wYJSMaQ-e",
+      "position": {
+        "x": -12,
+        "y": 72
+      }
+    },
+    {
+      "name": "Is Overall Bitrate Less than 2.3M?",
+      "sourceRepo": "Community",
+      "pluginName": "checkOverallBitrate",
+      "version": "1.0.0",
+      "inputsDB": {
+        "unit": "bps",
+        "lessThan": "2300000"
+      },
+      "fpEnabled": true,
+      "id": "twyFUUOZQ",
+      "position": {
+        "x": 324,
+        "y": 72
+      }
+    },
+    {
+      "name": "Video is 480p. Checking the video bitrate.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "PhGQUvq-u",
+      "position": {
+        "x": -12,
+        "y": -12
+      }
+    },
+    {
+      "name": "Video is 720p. Checking the video bitrate.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "yqoqz_JO6",
+      "position": {
+        "x": 324,
+        "y": 0
+      }
+    },
+    {
+      "name": "Is Library name Movies?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{{args.userVariables.library.name}}}",
+        "value": "Movies"
+      },
+      "fpEnabled": true,
+      "id": "0l-59b6ax",
+      "position": {
+        "x": 492,
+        "y": 1284
+      }
+    },
+    {
+      "name": "Input File",
+      "sourceRepo": "Community",
+      "pluginName": "inputFile",
+      "version": "1.0.0",
+      "inputsDB": {
+        "pauseNodeIfAccessChecksFail": "false",
+        "fileAccessChecks": "true"
+      },
+      "fpEnabled": true,
+      "id": "pE6rU7gkW",
+      "position": {
+        "x": 288,
+        "y": -636
+      }
+    },
+    {
+      "name": "Check if hevc",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoCodec",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "91b7IrsEc",
+      "position": {
+        "x": 288,
+        "y": -456
+      }
+    },
+    {
+      "name": "Start",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandStart",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "4Swd6qzvc",
+      "position": {
+        "x": 900,
+        "y": 240
+      }
+    },
+    {
+      "name": "Execute",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandExecute",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "450g167D8",
+      "position": {
+        "x": 900,
+        "y": 576
+      }
+    },
+    {
+      "name": "Set Video Encoder to av1 (Quality: 22)",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandSetVideoEncoder",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "8B_6pRd_U",
+      "position": {
+        "x": 900,
+        "y": 288
+      },
+      "inputsDB": {
+        "outputCodec": "av1",
+        "ffmpegPreset": "medium",
+        "ffmpegQuality": "22"
+      }
+    },
+    {
+      "name": "Replace Original File",
+      "sourceRepo": "Community",
+      "pluginName": "replaceOriginalFile",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "4fkfOyR3l",
+      "position": {
+        "x": 384,
+        "y": 1056
+      }
+    },
+    {
+      "name": "Set Container to MKV",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandSetContainer",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "TtKXi3Q7h",
+      "position": {
+        "x": 900,
+        "y": 480
+      }
+    },
+    {
+      "name": "10 Bit Video",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommand10BitVideo",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "F7YfZS7C0",
+      "position": {
+        "x": 900,
+        "y": 432
+      }
+    },
+    {
+      "name": "Check Video Resolution",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoResolution",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "rzKOAWwbm",
+      "position": {
+        "x": 264,
+        "y": -96
+      }
+    },
+    {
+      "name": "Check if av1",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoCodec",
+      "version": "1.0.0",
+      "inputsDB": {
+        "codec": "av1"
+      },
+      "fpEnabled": true,
+      "id": "broG1J9Nb",
+      "position": {
+        "x": 456,
+        "y": -384
+      }
+    },
+    {
+      "name": "Check if vp9",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoCodec",
+      "version": "1.0.0",
+      "inputsDB": {
+        "codec": "vp9"
+      },
+      "fpEnabled": true,
+      "id": "zzHAnCiNc",
+      "position": {
+        "x": 696,
+        "y": -312
+      }
+    },
+    {
+      "name": "Remove Data Streams",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandRemoveDataStreams",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "E537sdF0a",
+      "position": {
+        "x": 900,
+        "y": 528
+      }
+    },
+    {
+      "name": "File size >80% original.\nKeep original for quality.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "OEDHmz1Sj",
+      "position": {
+        "x": 720,
+        "y": 720
+      }
+    },
+    {
+      "name": "File within size range 10%-80%",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "svc-x1Sm9",
+      "position": {
+        "x": 384,
+        "y": 720
+      }
+    },
+    {
+      "name": "Keeping regardless of size.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "haZ3G-pNV",
+      "position": {
+        "x": 900,
+        "y": 852
+      }
+    },
+    {
+      "name": "File is a moden codec, and is an acceptable resolution and bitrate. Keeping.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "avAfifJOs",
+      "position": {
+        "x": -36,
+        "y": 312
+      }
+    },
+    {
+      "name": "File is AV1",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "lxznnqDwh",
+      "position": {
+        "x": 432,
+        "y": -168
+      }
+    },
+    {
+      "name": "File is HEVC",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "A51oJC0gB",
+      "position": {
+        "x": 264,
+        "y": -168
+      }
+    },
+    {
+      "name": "File is VP9",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "W5enX8izV",
+      "position": {
+        "x": 612,
+        "y": -168
+      }
+    },
+    {
+      "name": "Is Library name TV?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{{args.userVariables.library.name}}}",
+        "value": "TV"
+      },
+      "fpEnabled": true,
+      "id": "_0G6q4qt0",
+      "position": {
+        "x": 384,
+        "y": 1212
+      }
+    },
+    {
+      "name": "Checking Library and Notifying relevant programs.\nRequires setting the Library variable \"name\".",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "-uTyLAudE",
+      "position": {
+        "x": 384,
+        "y": 1104
+      }
+    },
+    {
+      "name": "Library is TV",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "qzXpa4Wza",
+      "position": {
+        "x": 288,
+        "y": 1332
+      }
+    },
+    {
+      "name": "Library is Movies",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "LKqq4wMj4",
+      "position": {
+        "x": 468,
+        "y": 1332
+      }
+    },
+    {
+      "name": "Video is an less space efficient video codec. Initiating ffmpeg command with aggressive compression settings.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "kAd1CKd4_",
+      "position": {
+        "x": 900,
+        "y": 144
+      }
+    },
+    {
+      "name": "Video is High Resolution (1440p or better) and will take a long time to transcode",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "tJmJ-AbFT",
+      "position": {
+        "x": 780,
+        "y": -24
+      }
+    },
+    {
+      "name": "Video is 1080p. Checking the video bitrate.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "8NcPKeayE",
+      "position": {
+        "x": 492,
+        "y": -12
+      }
+    },
+    {
+      "name": "Begin Command",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandStart",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "sJuXHGyNG",
+      "position": {
+        "x": 552,
+        "y": 240
+      }
+    },
+    {
+      "name": "Set Video Encoder to av1 (Quality: 18)",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandSetVideoEncoder",
+      "version": "1.0.0",
+      "inputsDB": {
+        "ffmpegQuality": "18",
+        "outputCodec": "av1",
+        "ffmpegPreset": "medium"
+      },
+      "fpEnabled": true,
+      "id": "pxkr6_IH6",
+      "position": {
+        "x": 552,
+        "y": 288
+      }
+    },
+    {
+      "name": "10 Bit Video",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommand10BitVideo",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "p01GM4kKv",
+      "position": {
+        "x": 552,
+        "y": 432
+      }
+    },
+    {
+      "name": "Set Container to MKV",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandSetContainer",
+      "version": "1.0.0",
+      "inputsDB": {
+        "forceConform": "true"
+      },
+      "fpEnabled": true,
+      "id": "wLWblCbv4",
+      "position": {
+        "x": 552,
+        "y": 480
+      }
+    },
+    {
+      "name": "Remove Data Streams",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandRemoveDataStreams",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "_rOppxe-W",
+      "position": {
+        "x": 552,
+        "y": 528
+      }
+    },
+    {
+      "name": "Execute",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandExecute",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "ivglZzoZv",
+      "position": {
+        "x": 552,
+        "y": 576
+      }
+    },
+    {
+      "name": "Video is high bitrate. Transcoding to lower bitrate using slightly less aggressive settings.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "NmZ4vZh_W",
+      "position": {
+        "x": 552,
+        "y": 156
+      }
+    },
+    {
+      "name": "Is Overall Bitrate Less than 4M?",
+      "sourceRepo": "Community",
+      "pluginName": "checkOverallBitrate",
+      "version": "1.0.0",
+      "inputsDB": {
+        "unit": "bps",
+        "lessThan": "4000000"
+      },
+      "fpEnabled": true,
+      "id": "vmm9_Gm80",
+      "position": {
+        "x": 492,
+        "y": 72
+      }
+    },
+    {
+      "name": "Ensure file has up-to-date Metadata",
+      "sourceRepo": "Community",
+      "pluginName": "runMkvPropEdit",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "A9_bNdaNZ",
+      "position": {
+        "x": 384,
+        "y": 948
+      }
+    },
+    {
+      "name": "No processing has happened, let's wait to give Tdarr_Server time to breathe.",
+      "sourceRepo": "Community",
+      "pluginName": "waitTimeout",
+      "version": "1.0.0",
+      "inputsDB": {
+        "amount": "1"
+      },
+      "fpEnabled": true,
+      "id": "3Mq7LhzD-",
+      "position": {
+        "x": 132,
+        "y": 720
+      }
+    },
+    {
+      "name": "Require Review",
+      "sourceRepo": "Community",
+      "pluginName": "requireReview",
+      "version": "1.0.0",
+      "id": "meBNj1DBs",
+      "position": {
+        "x": 384,
+        "y": 1008
+      },
+      "fpEnabled": true
+    },
+    {
+      "name": "Apply Radarr naming policy",
+      "sourceRepo": "Community",
+      "pluginName": "applyRadarrOrSonarrNamingPolicy",
+      "version": "1.0.0",
+      "id": "IQR4qY_CN",
+      "position": {
+        "x": 444,
+        "y": 1428
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "arr_api_key": "{{{args.userVariables.global.radarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.radarr_host}}}"
+      }
+    },
+    {
+      "name": "Notify Sonarr Transcode",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "3.0.0",
+      "id": "ODEsX_bn0",
+      "position": {
+        "x": 288,
+        "y": 1380
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_api_key": "{{{args.userVariables.global.sonarr_api_key}}}",
+        "arr_host": "{{{args.userVariables.global.sonarr_host}}}"
+      }
+    },
+    {
+      "name": "Compare File Size Ratio",
+      "sourceRepo": "Community",
+      "pluginName": "compareFileSizeRatio",
+      "version": "2.0.0",
+      "id": "IylYtaUIz",
+      "position": {
+        "x": 552,
+        "y": 624
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "greaterThan": "10",
+        "lessThan": "80"
+      }
+    },
+    {
+      "name": "File size <10% original.\nUnexpected, inspect.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "id": "IJblQ-2vU",
+      "position": {
+        "x": 552,
+        "y": 720
+      },
+      "fpEnabled": true
+    },
+    {
+      "name": "Require Review",
+      "sourceRepo": "Community",
+      "pluginName": "requireReview",
+      "version": "1.0.0",
+      "id": "H5Y9XhYp0",
+      "position": {
+        "x": 552,
+        "y": 768
+      },
+      "fpEnabled": true
+    },
+    {
+      "name": "SVT-AV1 encoder preset",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandCustomArguments",
+      "version": "1.0.0",
+      "id": "uI5yMPNbm",
+      "position": {
+        "x": 900,
+        "y": 360
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "outputArguments": "-preset 6"
+      }
+    },
+    {
+      "name": "File not changed",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "id": "YzfFr09OO",
+      "position": {
+        "x": 132,
+        "y": 948
+      },
+      "fpEnabled": true
+    },
+    {
+      "name": "Set Working File",
+      "sourceRepo": "Community",
+      "pluginName": "setWorkingFile",
+      "version": "1.0.0",
+      "id": "olFFmkY7f",
+      "position": {
+        "x": 720,
+        "y": 768
+      },
+      "fpEnabled": true
+    }
+  ],
+  "flowEdges": [
+    {
+      "source": "F7YfZS7C0",
+      "sourceHandle": "1",
+      "target": "TtKXi3Q7h",
+      "targetHandle": null,
+      "id": "-7Rs8uPZF"
+    },
+    {
+      "source": "91b7IrsEc",
+      "sourceHandle": "2",
+      "target": "broG1J9Nb",
+      "targetHandle": null,
+      "id": "QCl835LrA"
+    },
+    {
+      "source": "broG1J9Nb",
+      "sourceHandle": "2",
+      "target": "zzHAnCiNc",
+      "targetHandle": null,
+      "id": "3LrduLWhf"
+    },
+    {
+      "source": "4Swd6qzvc",
+      "sourceHandle": "1",
+      "target": "8B_6pRd_U",
+      "targetHandle": null,
+      "id": "CdOkdKpT3"
+    },
+    {
+      "source": "TtKXi3Q7h",
+      "sourceHandle": "1",
+      "target": "E537sdF0a",
+      "targetHandle": null,
+      "id": "hvxtgTHxB"
+    },
+    {
+      "source": "E537sdF0a",
+      "sourceHandle": "1",
+      "target": "450g167D8",
+      "targetHandle": null,
+      "id": "9oRH4JQfp"
+    },
+    {
+      "source": "450g167D8",
+      "sourceHandle": "1",
+      "target": "haZ3G-pNV",
+      "targetHandle": null,
+      "id": "ZCmhmk8vP"
+    },
+    {
+      "source": "91b7IrsEc",
+      "sourceHandle": "1",
+      "target": "A51oJC0gB",
+      "targetHandle": null,
+      "id": "z0cGIyRBO"
+    },
+    {
+      "source": "A51oJC0gB",
+      "sourceHandle": "1",
+      "target": "rzKOAWwbm",
+      "targetHandle": null,
+      "id": "7xKqjPD2r"
+    },
+    {
+      "source": "broG1J9Nb",
+      "sourceHandle": "1",
+      "target": "lxznnqDwh",
+      "targetHandle": null,
+      "id": "svYdUmZ-s"
+    },
+    {
+      "source": "lxznnqDwh",
+      "sourceHandle": "1",
+      "target": "rzKOAWwbm",
+      "targetHandle": null,
+      "id": "WEElsPem-"
+    },
+    {
+      "source": "zzHAnCiNc",
+      "sourceHandle": "1",
+      "target": "W5enX8izV",
+      "targetHandle": null,
+      "id": "GaazrPFoT"
+    },
+    {
+      "source": "W5enX8izV",
+      "sourceHandle": "1",
+      "target": "rzKOAWwbm",
+      "targetHandle": null,
+      "id": "OqfQH-_JZ"
+    },
+    {
+      "source": "-uTyLAudE",
+      "sourceHandle": "1",
+      "target": "_0G6q4qt0",
+      "targetHandle": null,
+      "id": "w4Di8CCKx"
+    },
+    {
+      "source": "_0G6q4qt0",
+      "sourceHandle": "1",
+      "target": "qzXpa4Wza",
+      "targetHandle": null,
+      "id": "TQMWPtgUw"
+    },
+    {
+      "source": "kAd1CKd4_",
+      "sourceHandle": "1",
+      "target": "4Swd6qzvc",
+      "targetHandle": null,
+      "id": "JuYKGCPeX"
+    },
+    {
+      "source": "rzKOAWwbm",
+      "sourceHandle": "9",
+      "target": "tJmJ-AbFT",
+      "targetHandle": null,
+      "id": "G9HPendwQ"
+    },
+    {
+      "source": "rzKOAWwbm",
+      "sourceHandle": "8",
+      "target": "tJmJ-AbFT",
+      "targetHandle": null,
+      "id": "sEkmMHRqM"
+    },
+    {
+      "source": "rzKOAWwbm",
+      "sourceHandle": "7",
+      "target": "tJmJ-AbFT",
+      "targetHandle": null,
+      "id": "tKG3qEaAv"
+    },
+    {
+      "source": "rzKOAWwbm",
+      "sourceHandle": "6",
+      "target": "tJmJ-AbFT",
+      "targetHandle": null,
+      "id": "OZCixRgzA"
+    },
+    {
+      "source": "rzKOAWwbm",
+      "sourceHandle": "5",
+      "target": "tJmJ-AbFT",
+      "targetHandle": null,
+      "id": "igie_-o1D"
+    },
+    {
+      "source": "rzKOAWwbm",
+      "sourceHandle": "4",
+      "target": "8NcPKeayE",
+      "targetHandle": null,
+      "id": "gk77Y9d5k"
+    },
+    {
+      "source": "sJuXHGyNG",
+      "sourceHandle": "1",
+      "target": "pxkr6_IH6",
+      "targetHandle": null,
+      "id": "7-AdjC5FG"
+    },
+    {
+      "source": "p01GM4kKv",
+      "sourceHandle": "1",
+      "target": "wLWblCbv4",
+      "targetHandle": null,
+      "id": "1ccbdDI1E"
+    },
+    {
+      "source": "wLWblCbv4",
+      "sourceHandle": "1",
+      "target": "_rOppxe-W",
+      "targetHandle": null,
+      "id": "VUL5II63X"
+    },
+    {
+      "source": "_rOppxe-W",
+      "sourceHandle": "1",
+      "target": "ivglZzoZv",
+      "targetHandle": null,
+      "id": "BYp6vvgKG"
+    },
+    {
+      "source": "NmZ4vZh_W",
+      "sourceHandle": "1",
+      "target": "sJuXHGyNG",
+      "targetHandle": null,
+      "id": "_gjsDOrJl"
+    },
+    {
+      "source": "vmm9_Gm80",
+      "sourceHandle": "1",
+      "target": "avAfifJOs",
+      "targetHandle": null,
+      "id": "qkfBZROXm"
+    },
+    {
+      "source": "vmm9_Gm80",
+      "sourceHandle": "2",
+      "target": "NmZ4vZh_W",
+      "targetHandle": null,
+      "id": "-ruNHmXUW"
+    },
+    {
+      "source": "8NcPKeayE",
+      "sourceHandle": "1",
+      "target": "vmm9_Gm80",
+      "targetHandle": null,
+      "id": "VBsLuC6OX"
+    },
+    {
+      "source": "haZ3G-pNV",
+      "sourceHandle": "1",
+      "target": "A9_bNdaNZ",
+      "targetHandle": null,
+      "id": "zYFtXsx6P"
+    },
+    {
+      "source": "4fkfOyR3l",
+      "sourceHandle": "1",
+      "target": "-uTyLAudE",
+      "targetHandle": null,
+      "id": "qhYTcrDWi"
+    },
+    {
+      "source": "_0G6q4qt0",
+      "sourceHandle": "2",
+      "target": "0l-59b6ax",
+      "targetHandle": null,
+      "id": "sLmIPQOpL"
+    },
+    {
+      "source": "0l-59b6ax",
+      "sourceHandle": "1",
+      "target": "LKqq4wMj4",
+      "targetHandle": null,
+      "id": "jHERYqqhx"
+    },
+    {
+      "source": "pE6rU7gkW",
+      "sourceHandle": "1",
+      "target": "91b7IrsEc",
+      "targetHandle": null,
+      "id": "35LFXWh6q"
+    },
+    {
+      "source": "avAfifJOs",
+      "sourceHandle": "1",
+      "target": "3Mq7LhzD-",
+      "targetHandle": null,
+      "id": "7DSHgcC4Y"
+    },
+    {
+      "source": "rzKOAWwbm",
+      "sourceHandle": "3",
+      "target": "yqoqz_JO6",
+      "targetHandle": null,
+      "id": "YBQXgjnL-"
+    },
+    {
+      "source": "yqoqz_JO6",
+      "sourceHandle": "1",
+      "target": "twyFUUOZQ",
+      "targetHandle": null,
+      "id": "ScJjJ5wFb"
+    },
+    {
+      "source": "PhGQUvq-u",
+      "sourceHandle": "1",
+      "target": "wYJSMaQ-e",
+      "targetHandle": null,
+      "id": "I39nAHOyo"
+    },
+    {
+      "source": "rzKOAWwbm",
+      "sourceHandle": "2",
+      "target": "jhYJf3Cce",
+      "targetHandle": null,
+      "id": "AlMZEh2QC"
+    },
+    {
+      "source": "rzKOAWwbm",
+      "sourceHandle": "1",
+      "target": "PhGQUvq-u",
+      "targetHandle": null,
+      "id": "_McmxlMQ3"
+    },
+    {
+      "source": "twyFUUOZQ",
+      "sourceHandle": "1",
+      "target": "avAfifJOs",
+      "targetHandle": null,
+      "id": "C5A7QQXYp"
+    },
+    {
+      "source": "Csx2xOd9E",
+      "sourceHandle": "1",
+      "target": "avAfifJOs",
+      "targetHandle": null,
+      "id": "NIVaKGN8G"
+    },
+    {
+      "source": "wYJSMaQ-e",
+      "sourceHandle": "1",
+      "target": "avAfifJOs",
+      "targetHandle": null,
+      "id": "FXd-D1WLv"
+    },
+    {
+      "source": "twyFUUOZQ",
+      "sourceHandle": "2",
+      "target": "NmZ4vZh_W",
+      "targetHandle": null,
+      "id": "wwLCVeYQo"
+    },
+    {
+      "source": "Csx2xOd9E",
+      "sourceHandle": "2",
+      "target": "NmZ4vZh_W",
+      "targetHandle": null,
+      "id": "aG3uLna6F"
+    },
+    {
+      "source": "wYJSMaQ-e",
+      "sourceHandle": "2",
+      "target": "NmZ4vZh_W",
+      "targetHandle": null,
+      "id": "WTR36sq5O"
+    },
+    {
+      "source": "tJmJ-AbFT",
+      "sourceHandle": "1",
+      "target": "3Mq7LhzD-",
+      "targetHandle": null,
+      "id": "B2do2scZa"
+    },
+    {
+      "source": "-uCoYx-CJ",
+      "sourceHandle": "2",
+      "target": "kAd1CKd4_",
+      "targetHandle": null,
+      "id": "qhnI4_r3S"
+    },
+    {
+      "source": "zzHAnCiNc",
+      "sourceHandle": "2",
+      "target": "-uCoYx-CJ",
+      "targetHandle": null,
+      "id": "rbwRvEGDp"
+    },
+    {
+      "source": "-uCoYx-CJ",
+      "sourceHandle": "1",
+      "target": "92iCNT4SA",
+      "targetHandle": null,
+      "id": "CNFNsnHbv"
+    },
+    {
+      "source": "92iCNT4SA",
+      "sourceHandle": "1",
+      "target": "rzKOAWwbm",
+      "targetHandle": null,
+      "id": "z6gYKIhTC"
+    },
+    {
+      "source": "jhYJf3Cce",
+      "sourceHandle": "1",
+      "target": "Csx2xOd9E",
+      "targetHandle": null,
+      "id": "uzENcoz2o"
+    },
+    {
+      "source": "meBNj1DBs",
+      "sourceHandle": "1",
+      "target": "4fkfOyR3l",
+      "targetHandle": null,
+      "id": "HpaC9rESF"
+    },
+    {
+      "source": "qzXpa4Wza",
+      "sourceHandle": "1",
+      "target": "ODEsX_bn0",
+      "targetHandle": null,
+      "id": "xsRKkltUk"
+    },
+    {
+      "source": "ODEsX_bn0",
+      "sourceHandle": "1",
+      "target": "5alGBCrzY",
+      "targetHandle": null,
+      "id": "4HuWtxwKz"
+    },
+    {
+      "source": "LKqq4wMj4",
+      "sourceHandle": "1",
+      "target": "qwmatSru7",
+      "targetHandle": null,
+      "id": "GUwRY4vMx"
+    },
+    {
+      "source": "qwmatSru7",
+      "sourceHandle": "1",
+      "target": "IQR4qY_CN",
+      "targetHandle": null,
+      "id": "Gj4ZWHzvJ"
+    },
+    {
+      "source": "5alGBCrzY",
+      "sourceHandle": "1",
+      "target": "U7wb1QaU-",
+      "targetHandle": null,
+      "id": "d49eCnUeg"
+    },
+    {
+      "source": "IQR4qY_CN",
+      "sourceHandle": "1",
+      "target": "OlxN5N6pp",
+      "targetHandle": null,
+      "id": "wcLBdVZoV"
+    },
+    {
+      "source": "ivglZzoZv",
+      "sourceHandle": "1",
+      "target": "IylYtaUIz",
+      "targetHandle": null,
+      "id": "U8aTA7i11"
+    },
+    {
+      "source": "IylYtaUIz",
+      "sourceHandle": "1",
+      "target": "svc-x1Sm9",
+      "targetHandle": null,
+      "id": "QQa7Gozbw"
+    },
+    {
+      "source": "IylYtaUIz",
+      "sourceHandle": "3",
+      "target": "OEDHmz1Sj",
+      "targetHandle": null,
+      "id": "TBWjtgGHp"
+    },
+    {
+      "source": "IylYtaUIz",
+      "sourceHandle": "2",
+      "target": "IJblQ-2vU",
+      "targetHandle": null,
+      "id": "tsCbqTlos"
+    },
+    {
+      "source": "IJblQ-2vU",
+      "sourceHandle": "1",
+      "target": "H5Y9XhYp0",
+      "targetHandle": null,
+      "id": "SX5oTyK-v"
+    },
+    {
+      "source": "8B_6pRd_U",
+      "sourceHandle": "1",
+      "target": "uI5yMPNbm",
+      "targetHandle": null,
+      "id": "KFEHcRub4"
+    },
+    {
+      "source": "uI5yMPNbm",
+      "sourceHandle": "1",
+      "target": "F7YfZS7C0",
+      "targetHandle": null,
+      "id": "FHb5szLn5"
+    },
+    {
+      "source": "pxkr6_IH6",
+      "sourceHandle": "1",
+      "target": "zXDE2p5co",
+      "targetHandle": null,
+      "id": "GqEozFwGa"
+    },
+    {
+      "source": "zXDE2p5co",
+      "sourceHandle": "1",
+      "target": "p01GM4kKv",
+      "targetHandle": null,
+      "id": "gwVq8AQsX"
+    },
+    {
+      "source": "svc-x1Sm9",
+      "sourceHandle": "1",
+      "target": "A9_bNdaNZ",
+      "targetHandle": null,
+      "id": "JPXD5_zi2"
+    },
+    {
+      "source": "A9_bNdaNZ",
+      "sourceHandle": "1",
+      "target": "meBNj1DBs",
+      "targetHandle": null,
+      "id": "Zw6E8vO9h"
+    },
+    {
+      "source": "3Mq7LhzD-",
+      "sourceHandle": "1",
+      "target": "k8mmxUYSq",
+      "targetHandle": null,
+      "id": "mRFM_yqc3"
+    },
+    {
+      "source": "H5Y9XhYp0",
+      "sourceHandle": "1",
+      "target": "k8mmxUYSq",
+      "targetHandle": null,
+      "id": "liZBu865P"
+    },
+    {
+      "source": "k8mmxUYSq",
+      "sourceHandle": "1",
+      "target": "YzfFr09OO",
+      "targetHandle": null,
+      "id": "A2J03n4Xm"
+    },
+    {
+      "source": "OEDHmz1Sj",
+      "sourceHandle": "1",
+      "target": "olFFmkY7f",
+      "targetHandle": null,
+      "id": "QJakKskxy"
+    },
+    {
+      "source": "olFFmkY7f",
+      "sourceHandle": "1",
+      "target": "k8mmxUYSq",
+      "targetHandle": null,
+      "id": "N4GroC1xD"
+    }
+  ]
+}
