@@ -64,3 +64,41 @@ didn't change.
 ```sh
 kubectl exec --stdin --tty --namespace=seaweedfs service/seaweedfs-master -- weed shell
 ```
+
+### Mismatched Volume Copies
+
+The copies of a volume can have different numbers of entries. This is harmless if
+the extra entries are orphans, which no file uses. They can be left behind when a
+server misses a deletion, or when an upload only succeeds on some servers. SeaweedFS
+doesn't clean them up by itself.
+
+Check before repairing or re-copying a volume. Neither command changes anything as
+written. Run `lock` first and `unlock` when done:
+
+1. Show which copies of volume `N` differ, and by how many entries:
+
+   ```
+   volume.check.disk -volumeId=N -slow
+   ```
+
+2. Show how many orphans each copy has. Copies without orphans aren't listed, and
+   entries from the last 5 hours are ignored:
+
+   ```
+   volume.fsck -volumeId=N
+   ```
+
+If the orphans account for the whole difference, no data is missing and the volume can
+be left alone. If a copy lacks entries which aren't orphans on the other copies, it is
+missing real data and needs to be repaired.
+
+Don't add `-reallyDeleteFromVolume`, `-reallyDeleteFilerEntries` or `-forcePurging` to
+`volume.fsck` when checking, they delete data.
+
+Harmless orphans found on 2027-01-01:
+
+| Volume | Collection | turing0 | turing1 | turing2 |
+| ------ | ---------- | ------- | ------- | ------- |
+| 40     | `tempo`    | 0       | 1       | 0       |
+| 49     | `tempo`    | 1       | 1       | 5       |
+| 70     | `_meta`    | 360     | 0       | 360     |
