@@ -15,9 +15,21 @@ spec:
       enableServiceLinks: false
       serviceAccountName: default
       automountServiceAccountToken: false
+      securityContext:
+        # image USER is "nonroot", runAsNonRoot needs a numeric uid to verify
+        runAsUser: 65532
+        runAsGroup: 65532
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: homebox
           image: homebox
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           # https://homebox.software/en/quick-start/configure/
           env:
             - name: HBOX_AUTH_API_KEY_PEPPER
