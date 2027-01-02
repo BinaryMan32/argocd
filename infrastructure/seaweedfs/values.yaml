@@ -18,6 +18,26 @@ seaweedfs:
       type: persistentVolumeClaim
       size: 1Gi
       storageClass: longhorn
+    # log to stderr instead of a directory on the node
+    logs:
+      type: ""
+    podSecurityContext:
+      enabled: true
+      # the image's seaweed user
+      runAsUser: 1000
+      runAsGroup: 1000
+      runAsNonRoot: true
+      # data volume was created when the master ran as root
+      fsGroup: 1000
+      fsGroupChangePolicy: OnRootMismatch
+      seccompProfile:
+        type: RuntimeDefault
+    containerSecurityContext:
+      enabled: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
 
   volume:
     # `volume` values are defaults, groups are defined in `volumes` below
