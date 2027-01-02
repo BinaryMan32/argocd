@@ -7,6 +7,17 @@ home-assistant:
   env:
     - name: TZ
       value: America/Chicago
+  podSecurityContext:
+    runAsUser: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
   dnsConfig:
     options:
       - name: ndots
@@ -24,12 +35,36 @@ home-assistant:
     - name: config-volume
       configMap:
         name: home-assistant-config
+    - name: run-parent
+      emptyDir: {}
+  additionalMounts:
+    - name: run-parent
+      mountPath: /run
+      subPath: run
   initContainers:
+    # The image needs /run to be owned by the user it runs as, but an emptyDir is
+    # owned by root, so create a directory inside it
+    - name: create-run
+      image: bash:5.3.20@sha256:86e6fc84d9b6aee1501da6eeaf3b5c89b7c3dc2b57de12fa4c642d02f8b66fd1
+      command: [mkdir, -p, /run-parent/run]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+      volumeMounts:
+        - name: run-parent
+          mountPath: /run-parent
     - name: setup-config
       image: bash:5.3.20@sha256:86e6fc84d9b6aee1501da6eeaf3b5c89b7c3dc2b57de12fa4c642d02f8b66fd1
       command: ["/bin/sh"]
       args:
         - /mnt/init/init.sh
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
       volumeMounts:
         - name: init-volume
           mountPath: /mnt/init/init.sh
