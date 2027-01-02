@@ -5,9 +5,14 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app.kubernetes.io/component: app
       app.kubernetes.io/instance: nextcloud
       app.kubernetes.io/name: nextcloud
+    matchExpressions:
+      - key: app.kubernetes.io/component
+        operator: In
+        values:
+          - app
+          - cronjob
   policyTypes:
     - Ingress
     - Egress

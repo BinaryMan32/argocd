@@ -69,11 +69,17 @@ nextcloud:
       databaseKey: dbname
   cronjob:
     enabled: true
-    type: sidecar
-    sidecar:
-      securityContext:
-        allowPrivilegeEscalation: false
+    type: cronjob
     cronjob:
+      securityContext:
+        # the image's www-data user, which owns the nextcloud files
+        runAsUser: 82
+        runAsGroup: 82
+        runAsNonRoot: true
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
       affinity:
         podAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
