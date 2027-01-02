@@ -12,11 +12,13 @@ spec:
   project: {{ .Values.project.name }}
   source:
     path: .
-    repoURL: oci://codeberg.org/k8s-gateway/charts/k8s-gateway
+    repoURL: oci://codefloe.com/k8s-gateway/charts/k8s-gateway
     targetRevision: 4.0.1
     helm:
       # https://github.com/k8s-gateway/k8s_gateway/blob/master/chart/values.yaml
       valuesObject:
+        image:
+          repository: codefloe.com/k8s-gateway/k8s_gateway
         servers:
           - zones:
               - zone: {{ .Values.domain.intranet }}
