@@ -228,6 +228,9 @@ seaweedfs:
       type: persistentVolumeClaim
       size: 1Gi
       storageClass: longhorn
+    # log to stderr instead of files
+    logs:
+      type: ""
     podSecurityContext:
       enabled: true
       # the image's seaweed user
@@ -251,6 +254,9 @@ seaweedfs:
     # Exclude erasure_coding (in "heavy"/"all"): it replaces replicated volumes with EC shards,
     # which can't survive losing a whole rack/zone with only 3.
     jobType: default
+    # log to stderr instead of files
+    logs:
+      type: ""
     nodeSelector: |
       kubernetes.io/arch: arm64
     podSecurityContext:
