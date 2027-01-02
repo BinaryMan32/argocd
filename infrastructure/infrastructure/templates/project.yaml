@@ -20,7 +20,7 @@ spec:
   - https://mojo2600.github.io/pihole-kubernetes/
   - https://stakater.github.io/stakater-charts
   - https://topolvm.github.io/topolvm
-  - oci://codeberg.org/k8s-gateway/charts/k8s-gateway
+  - oci://codefloe.com/k8s-gateway/charts/k8s-gateway
   destinations:
   - namespace: '*'
     server: {{ .Values.destination.server }}
