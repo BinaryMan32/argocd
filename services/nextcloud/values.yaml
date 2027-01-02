@@ -14,10 +14,20 @@ nextcloud:
       tag: 1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     securityContext:
       allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
   nextcloud:
     securityContext:
       allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
     podSecurityContext:
+      # the image's www-data user, which owns the nextcloud files
+      runAsUser: 82
+      runAsGroup: 82
+      runAsNonRoot: true
       seccompProfile:
         type: RuntimeDefault
     configs:
@@ -48,6 +58,18 @@ nextcloud:
     # https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/reverse_proxy_configuration.html
     - name: "TRUSTED_PROXIES"
       value: "10.42.0.0/16"
+    # Only root can write to these directories in the nginx image. The chart adds
+    # the mounts to every container.
+    extraVolumes:
+    - name: nginx-cache
+      emptyDir: {}
+    - name: run
+      emptyDir: {}
+    extraVolumeMounts:
+    - name: nginx-cache
+      mountPath: /var/cache/nginx
+    - name: run
+      mountPath: /run
     existingSecret:
       enabled: true
       secretName: nextcloud-admin
@@ -70,10 +92,6 @@ nextcloud:
     type: cronjob
     cronjob:
       securityContext:
-        # the image's www-data user, which owns the nextcloud files
-        runAsUser: 82
-        runAsGroup: 82
-        runAsNonRoot: true
         allowPrivilegeEscalation: false
         capabilities:
           drop:
