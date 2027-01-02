@@ -15,9 +15,24 @@ spec:
       enableServiceLinks: false
       serviceAccountName: default
       automountServiceAccountToken: false
+      securityContext:
+        # the image's own files are owned by this user
+        runAsUser: 1001
+        runAsGroup: 1001
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: tududi
           image: tududi
+          # Skip the image's entrypoint, which needs root to change the owner of
+          # files and switch users
+          command: [dumb-init, --, /app/backend/cmd/start.sh]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           # https://docs.tududi.com/getting-started/configuration
           env:
             # https://github.com/chrisvel/tududi/blob/main/docs/16-postgresql.md
@@ -58,10 +73,6 @@ spec:
             # Only allow login with Authelia
             - name: PASSWORD_AUTH_ENABLED
               value: "false"
-            - name: PUID
-              value: "65534"
-            - name: PGID
-              value: "65534"
           envFrom:
             - secretRef:
                 name: authelia-oidc-tududi
