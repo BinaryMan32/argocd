@@ -28,6 +28,23 @@ seaweedfs:
         storageClass: topolvm-ssd-xfs
         size: 256Gi
         maxVolumes: 0
+    podSecurityContext:
+      enabled: true
+      # the image's seaweed user
+      runAsUser: 1000
+      runAsGroup: 1000
+      runAsNonRoot: true
+      # data volume was created when the volume server ran as root
+      fsGroup: 1000
+      fsGroupChangePolicy: OnRootMismatch
+      seccompProfile:
+        type: RuntimeDefault
+    containerSecurityContext:
+      enabled: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
     # Keep off griffin3 so it can be taken offline for experiments.
     # Preserve chart default podAntiAffinity (one pod per node).
     affinity: |
@@ -55,46 +72,12 @@ seaweedfs:
       dataCenter: "griffin"
       nodeSelector: |
         topology.kubernetes.io/zone: "turing0"
-      podSecurityContext:
-        enabled: true
-        # the image's seaweed user
-        runAsUser: 1000
-        runAsGroup: 1000
-        runAsNonRoot: true
-        # data volume was created when the volume server ran as root
-        fsGroup: 1000
-        fsGroupChangePolicy: OnRootMismatch
-        seccompProfile:
-          type: RuntimeDefault
-      containerSecurityContext:
-        enabled: true
-        allowPrivilegeEscalation: false
-        capabilities:
-          drop:
-            - ALL
     griffin-turing1:
       replicas: 3
       rack: "turing1"
       dataCenter: "griffin"
       nodeSelector: |
         topology.kubernetes.io/zone: "turing1"
-      podSecurityContext:
-        enabled: true
-        # the image's seaweed user
-        runAsUser: 1000
-        runAsGroup: 1000
-        runAsNonRoot: true
-        # data volume was created when the volume server ran as root
-        fsGroup: 1000
-        fsGroupChangePolicy: OnRootMismatch
-        seccompProfile:
-          type: RuntimeDefault
-      containerSecurityContext:
-        enabled: true
-        allowPrivilegeEscalation: false
-        capabilities:
-          drop:
-            - ALL
     griffin-turing2:
       replicas: 3
       rack: "turing2"
