@@ -77,14 +77,14 @@ written. Run `lock` first and `unlock` when done:
 
 1. Show which copies of volume `N` differ, and by how many entries:
 
-   ```
+   ```sh
    volume.check.disk -volumeId=N -slow
    ```
 
 2. Show how many orphans each copy has. Copies without orphans aren't listed, and
    entries from the last 5 hours are ignored:
 
-   ```
+   ```sh
    volume.fsck -volumeId=N
    ```
 
