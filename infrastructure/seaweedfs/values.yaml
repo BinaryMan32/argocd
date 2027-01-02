@@ -219,6 +219,20 @@ seaweedfs:
     jobType: default
     nodeSelector: |
       kubernetes.io/arch: arm64
+    podSecurityContext:
+      enabled: true
+      # the image's seaweed user
+      runAsUser: 1000
+      runAsGroup: 1000
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    containerSecurityContext:
+      enabled: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
     # Signs gRPC calls to admin (see `filer.secretExtraEnvironmentVars` above)
     extraEnvironmentVars:
       WEED_JWT_FILER_SIGNING_KEY:
